@@ -2,7 +2,6 @@ import {
   Delete,
   LayoutList,
   Plus,
-  RotateCcw,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -313,11 +312,8 @@ export default function App() {
     {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
     {
       label: (
-        <span className="inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-none">
-          <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 stroke-[2.5] shrink-0" aria-hidden="true" />
-          <span className="text-[clamp(11px,3.1vw,15px)] lg:text-[15px] font-black whitespace-nowrap">
-            เริ่มใหม่
-          </span>
+        <span className="text-[50px] font-black leading-none tracking-[-0.05em] truncate max-w-full">
+          เริ่มใหม่
         </span>
       ),
       value: 'reset',
@@ -546,7 +542,7 @@ export default function App() {
                       btn.variant === 'amber' ? 'keycap-amber' : 'keycap-ivory'
                     } ${
                       btn.colSpan3 ? 'col-span-3' : ''
-                    } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                    } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center px-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                   >
                     {btn.label}
                   </button>

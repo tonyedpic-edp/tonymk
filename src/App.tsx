@@ -367,8 +367,8 @@ export default function App() {
             }}
             className="flex-1 min-h-0 flex flex-col lg:chassis-3d lg:rounded-[32px] lg:overflow-hidden"
           >
-            {/* UPPER SECTION: 4 Sculpted 3D Cards (+30% taller) with Large Bold Text */}
-            <div className="shrink-0 flex flex-col px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5 lg:p-5 gap-2">
+            {/* UPPER SECTION: 4 Sculpted 3D Cards filling upper area cleanly with huge bold text */}
+            <div className="flex-1 min-h-[224px] lg:flex-initial flex flex-col px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5 lg:p-5 gap-2">
               {/* Mobile Brand & Actions Header */}
               <div className="flex lg:hidden items-center justify-between gap-1.5 shrink-0">
                 <div className="min-w-0">
@@ -402,29 +402,29 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 4 Sculpted 3D Cards (+30% height) */}
+              {/* 4 Sculpted 3D Cards (Swapped: จำนวน <-> รายการที่บันทึก) */}
               <div
-                className={`flex flex-col gap-2 ${
+                className={`flex-1 min-h-0 flex flex-col gap-2.5 ${
                   shakeDisplay ? 'animate-shake' : ''
                 }`}
               >
-                {/* Row 1: Two Input Cards (+30% height: 112px / 122px) */}
-                <div className="grid grid-cols-2 gap-2.5">
+                {/* Row 1: ราคาต่อหน่วย | รายการที่บันทึก */}
+                <div className="flex-1 min-h-[104px] lg:min-h-[132px] grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       triggerSound('utility');
                       setActiveField('price');
                     }}
-                    className={`h-[112px] sm:h-[122px] rounded-[20px] px-3 py-2.5 text-left flex flex-col justify-between transition-all cursor-pointer ${
+                    className={`h-full rounded-[20px] px-3 py-2.5 text-left flex flex-col justify-between transition-all cursor-pointer ${
                       activeField === 'price' ? 'field-3d-active' : 'field-3d-idle'
                     }`}
                   >
-                    <span className="text-[22px] sm:text-[26px] font-black text-[#8B5C41] leading-none truncate w-full">
+                    <span className="text-[25px] sm:text-[32px] font-black text-[#8B5C41] leading-[1.08] break-words w-full">
                       ราคาต่อหน่วย
                     </span>
                     <div
-                      className={`font-num text-[54px] sm:text-[62px] font-black leading-none tracking-tight truncate ${
+                      className={`font-num text-[60px] sm:text-[74px] font-black leading-none tracking-tight truncate w-full ${
                         activeField === 'price' ? 'text-[#E85812]' : 'text-[#3D2112]'
                       }`}
                     >
@@ -434,58 +434,58 @@ export default function App() {
 
                   <button
                     type="button"
+                    onClick={() => setMobileSheetOpen(true)}
+                    className="lg:hidden h-full card-3d-cream rounded-[20px] px-2.5 py-2.5 flex flex-col items-center justify-center gap-2 text-center active:translate-y-1 transition-transform cursor-pointer"
+                  >
+                    <div className="inline-flex items-center justify-center gap-1.5 text-[23px] sm:text-[28px] font-black text-[#8F3D13] leading-[1.08] max-w-full">
+                      <LayoutList className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" aria-hidden="true" />
+                      <span>รายการที่บันทึก</span>
+                    </div>
+                    <span className="text-[30px] sm:text-[36px] font-black text-[#A27457] font-num leading-none">
+                      {items.length} รายการ
+                    </span>
+                  </button>
+
+                  <div className="hidden lg:flex h-full card-3d-cream rounded-[20px] px-4 py-3 flex-col items-center justify-center gap-2 text-center">
+                    <div className="inline-flex items-center gap-2 text-[26px] font-black text-[#8F3D13] leading-[1.08]">
+                      <LayoutList className="w-7 h-7 shrink-0" aria-hidden="true" />
+                      <span>รายการที่บันทึก</span>
+                    </div>
+                    <span className="text-[32px] font-black text-[#A27457] font-num leading-none">
+                      {items.length} รายการ
+                    </span>
+                  </div>
+                </div>
+
+                {/* Row 2: จำนวน | รวมราคาสินค้ารายการนี้ */}
+                <div className="flex-1 min-h-[104px] lg:min-h-[132px] grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
                     onClick={() => {
                       triggerSound('utility');
                       setActiveField('qty');
                     }}
-                    className={`h-[112px] sm:h-[122px] rounded-[20px] px-3 py-2.5 text-left flex flex-col justify-between transition-all cursor-pointer ${
+                    className={`h-full rounded-[20px] px-3 py-2.5 text-left flex flex-col justify-between transition-all cursor-pointer ${
                       activeField === 'qty' ? 'field-3d-active' : 'field-3d-idle'
                     }`}
                   >
-                    <span className="text-[22px] sm:text-[26px] font-black text-[#8B5C41] leading-none truncate w-full">
+                    <span className="text-[28px] sm:text-[36px] font-black text-[#8B5C41] leading-none w-full">
                       จำนวน
                     </span>
                     <div
-                      className={`font-num text-[54px] sm:text-[62px] font-black leading-none tracking-tight truncate ${
+                      className={`font-num text-[60px] sm:text-[74px] font-black leading-none tracking-tight truncate w-full ${
                         activeField === 'qty' ? 'text-[#E85812]' : 'text-[#3D2112]'
                       }`}
                     >
                       {formatInputDisplay(qty)}
                     </div>
                   </button>
-                </div>
 
-                {/* Row 2: Saved Items & Current Line Total (+30% height: 100px / 110px) */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setMobileSheetOpen(true)}
-                    className="lg:hidden h-[100px] sm:h-[110px] card-3d-cream rounded-[20px] px-2.5 py-2 flex flex-col items-center justify-center gap-1.5 text-center active:translate-y-1 transition-transform cursor-pointer"
-                  >
-                    <div className="inline-flex items-center gap-1.5 text-[20px] sm:text-[24px] font-black text-[#8F3D13] leading-none truncate max-w-full">
-                      <LayoutList className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" aria-hidden="true" />
-                      <span className="truncate">รายการที่บันทึก</span>
-                    </div>
-                    <span className="text-[22px] sm:text-[26px] font-black text-[#A27457] font-num leading-none">
-                      {items.length} รายการ
-                    </span>
-                  </button>
-
-                  <div className="hidden lg:flex h-[110px] card-3d-cream rounded-[20px] px-4 py-2.5 flex-col items-center justify-center gap-1.5 text-center">
-                    <div className="inline-flex items-center gap-1.5 text-[22px] font-black text-[#8F3D13] leading-none">
-                      <LayoutList className="w-6 h-6 shrink-0" aria-hidden="true" />
-                      <span>รายการที่บันทึก</span>
-                    </div>
-                    <span className="text-[24px] font-black text-[#A27457] font-num leading-none">
-                      {items.length} รายการ
-                    </span>
-                  </div>
-
-                  <div className="h-[100px] sm:h-[110px] card-3d-orange rounded-[20px] px-3 py-2.5 flex flex-col justify-between text-white">
-                    <span className="text-[17px] sm:text-[20px] font-black text-white/95 leading-[1.1] line-clamp-2">
+                  <div className="h-full card-3d-orange rounded-[20px] px-3 py-2.5 flex flex-col justify-between text-white">
+                    <span className="text-[20px] sm:text-[24px] font-black text-white/95 leading-[1.08]">
                       รวมราคาสินค้ารายการนี้
                     </span>
-                    <div className="font-num text-[42px] sm:text-[50px] font-black leading-none tracking-tight truncate">
+                    <div className="font-num text-[48px] sm:text-[58px] font-black leading-none tracking-tight truncate w-full">
                       {formatMoney(lineTotal)}
                     </div>
                   </div>
@@ -493,20 +493,20 @@ export default function App() {
               </div>
             </div>
 
-            {/* LOWER SECTION: Keypad Deck + 50% Taller Save/Grand-Total Action Bar (144px - 156px) */}
-            <div className="flex-1 min-h-0 flex flex-col">
-              {/* Orange 3D Keypad Housing */}
-              <div className="flex-1 min-h-[220px] keypad-deck-3d px-3 pt-2 pb-2.5 sm:px-5 sm:pt-3 sm:pb-4 flex flex-col gap-1.5 sm:gap-2">
+            {/* LOWER SECTION: Keypad Deck (-30% height) + Tall Action Bar */}
+            <div className="shrink-0 flex flex-col">
+              {/* Orange 3D Keypad Housing (Compact -30% height) */}
+              <div className="keypad-deck-3d px-3 pt-2 pb-2.5 sm:px-5 sm:pt-2.5 sm:pb-3 flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-white px-0.5 shrink-0">
-                  <span className="text-[15px] sm:text-[18px] font-black tracking-wider uppercase">
+                  <span className="text-[14px] sm:text-[16px] font-black tracking-wider uppercase">
                     ▣ KEYPAD
                   </span>
-                  <span className="text-[17px] sm:text-[20px] font-black">
+                  <span className="text-[16px] sm:text-[19px] font-black">
                     กำลังกรอก: {activeField === 'price' ? 'ราคา' : 'จำนวน'}
                   </span>
                 </div>
 
-                <div className="flex-1 min-h-0 grid grid-cols-4 grid-rows-4 gap-2 sm:gap-2.5">
+                <div className="grid grid-cols-4 grid-rows-4 gap-2">
                   {keypadButtons.map((btn) => (
                     <button
                       key={btn.value}
@@ -518,7 +518,7 @@ export default function App() {
                         btn.variant === 'amber' ? 'keycap-amber' : 'keycap-ivory'
                       } ${
                         btn.span4 ? 'col-span-4' : ''
-                      } h-full min-h-[46px] lg:min-h-[64px] rounded-[16px] font-display text-[50px] sm:text-[58px] font-black leading-none flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                      } h-[44px] sm:h-[50px] rounded-[14px] font-display text-[34px] sm:text-[40px] font-black leading-none flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                     >
                       {btn.label}
                     </button>
@@ -526,15 +526,15 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Bottom Action Bar: Height increased +50% (144px - 156px) with massive legible text */}
+              {/* Bottom Action Bar with huge legible card text */}
               <div className="shrink-0 bg-[#FCE2CC] px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:pb-4 sm:px-5 grid grid-cols-2 gap-3 border-t border-[#F4C9A4]">
                 <button
                   type="button"
                   onClick={handleSaveItem}
-                  className="keycap-3d keycap-orange min-h-[144px] sm:min-h-[156px] rounded-[22px] font-display text-[26px] sm:text-[32px] font-black flex flex-col items-center justify-center gap-1.5 px-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
+                  className="keycap-3d keycap-orange min-h-[144px] sm:min-h-[160px] rounded-[22px] font-display text-[28px] sm:text-[34px] font-black flex flex-col items-center justify-center gap-1.5 px-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
                 >
-                  <Plus className="w-8 h-8 sm:w-9 sm:h-9 stroke-[3.2] shrink-0" aria-hidden="true" />
-                  <span className="leading-none truncate max-w-full">บันทึกรายการ</span>
+                  <Plus className="w-9 h-9 sm:w-10 sm:h-10 stroke-[3.2] shrink-0" aria-hidden="true" />
+                  <span className="leading-[1.08] text-center">บันทึกรายการ</span>
                 </button>
 
                 <button
@@ -542,12 +542,12 @@ export default function App() {
                   onClick={() => {
                     if (window.innerWidth < 1024) setMobileSheetOpen(true);
                   }}
-                  className="min-h-[144px] sm:min-h-[156px] rounded-[22px] bg-white border-2 border-[#F0C29D] shadow-[0_6px_0_0_#dfae87] px-2.5 py-2 flex flex-col items-center justify-center gap-2 text-center cursor-pointer lg:cursor-default"
+                  className="min-h-[144px] sm:min-h-[160px] rounded-[22px] bg-white border-2 border-[#F0C29D] shadow-[0_6px_0_0_#dfae87] px-2.5 py-2 flex flex-col items-center justify-center gap-2 text-center cursor-pointer lg:cursor-default"
                 >
-                  <span className="text-[21px] sm:text-[25px] font-black text-[#966C52] leading-none">
+                  <span className="text-[24px] sm:text-[30px] font-black text-[#966C52] leading-[1.08]">
                     ยอดรวมทั้งหมด
                   </span>
-                  <span className="font-num text-[44px] sm:text-[52px] font-black leading-none text-[#D65111] truncate max-w-full">
+                  <span className="font-num text-[50px] sm:text-[60px] font-black leading-none text-[#D65111] truncate max-w-full">
                     {formatMoney(grandTotal)}
                   </span>
                 </button>

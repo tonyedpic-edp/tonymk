@@ -295,7 +295,7 @@ export default function App() {
     label: React.ReactNode;
     value: string;
     variant: 'ivory' | 'amber';
-    span4?: boolean;
+    colSpan3?: boolean;
     ariaLabel: string;
   }> = [
     {label: '7', value: '7', variant: 'ivory', ariaLabel: 'เลข 7'},
@@ -310,7 +310,20 @@ export default function App() {
     {label: '2', value: '2', variant: 'ivory', ariaLabel: 'เลข 2'},
     {label: '3', value: '3', variant: 'ivory', ariaLabel: 'เลข 3'},
     {label: '.', value: '.', variant: 'ivory', ariaLabel: 'จุดทศนิยม'},
-    {label: '0', value: '0', variant: 'ivory', span4: true, ariaLabel: 'เลข 0'},
+    {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
+    {
+      label: (
+        <span className="inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 leading-none">
+          <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 stroke-[2.5] shrink-0" aria-hidden="true" />
+          <span className="text-[clamp(11px,3.1vw,15px)] lg:text-[15px] font-black whitespace-nowrap">
+            เริ่มใหม่
+          </span>
+        </span>
+      ),
+      value: 'reset',
+      variant: 'amber',
+      ariaLabel: 'เริ่มใหม่',
+    },
   ];
 
   return (
@@ -339,14 +352,6 @@ export default function App() {
             aria-label={soundEnabled ? 'ปิดเสียงปุ่มกด' : 'เปิดเสียงปุ่มกด'}
           >
             {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 opacity-55" />}
-          </button>
-          <button
-            type="button"
-            onClick={handleRequestReset}
-            className="keycap-3d keycap-soft min-h-[44px] px-4 rounded-2xl text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-          >
-            <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            <span>เริ่มใหม่</span>
           </button>
           <PWAInstallButton />
         </div>
@@ -390,15 +395,6 @@ export default function App() {
                     {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 opacity-55" />}
                   </button>
                   <PWAInstallButton />
-                  <button
-                    type="button"
-                    onClick={handleRequestReset}
-                    className="keycap-3d keycap-soft min-h-[40px] sm:min-h-[44px] px-2.5 sm:px-3 rounded-2xl text-[13px] sm:text-[15px] font-black inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
-                    aria-label="เริ่มใหม่"
-                  >
-                    <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                    <span>เริ่มใหม่</span>
-                  </button>
                 </div>
               </div>
 
@@ -533,13 +529,24 @@ export default function App() {
                     key={btn.value}
                     type="button"
                     data-pressed={pressedKey === btn.value ? 'true' : undefined}
-                    onClick={() => handleKeyPress(btn.value)}
+                    onClick={() => {
+                      if (btn.value === 'reset') {
+                        setPressedKey('reset');
+                        window.setTimeout(
+                          () => setPressedKey((prev) => (prev === 'reset' ? null : prev)),
+                          110,
+                        );
+                        handleRequestReset();
+                      } else {
+                        handleKeyPress(btn.value);
+                      }
+                    }}
                     aria-label={btn.ariaLabel}
                     className={`keycap-3d ${
                       btn.variant === 'amber' ? 'keycap-amber' : 'keycap-ivory'
                     } ${
-                      btn.span4 ? 'col-span-4' : ''
-                    } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                      btn.colSpan3 ? 'col-span-3' : ''
+                    } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                   >
                     {btn.label}
                   </button>

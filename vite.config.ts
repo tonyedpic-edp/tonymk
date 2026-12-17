@@ -5,7 +5,8 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  const isBuild = command === 'build';
   return {
     plugins: [
       react(),
@@ -47,8 +48,11 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          navigateFallback: '/index.html',
+          ...(isBuild ? {navigateFallback: '/index.html'} : {navigateFallback: null}),
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -82,7 +86,7 @@ export default defineConfig(() => {
         },
         devOptions: {
           enabled: true,
-          type: 'module',
+          type: 'classic',
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like
@@ -104,10 +108,10 @@ export default defineConfig(() => {
         },
       },
     ],
-    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
-    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
+    // Pre-bundle pre-installed React hook libraries and workbox-window at boot so lazy discovery
+    // with HMR disabled cannot split dependencies across mismatched .vite/deps hashes.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react', 'workbox-window'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],

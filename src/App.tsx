@@ -427,9 +427,10 @@ export default function App() {
             onPointerMove={handlePointerMove}
             onPointerLeave={resetPointerTilt}
             style={{
-              transform: tiltEnabled
-                ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
-                : undefined,
+              transform:
+                tiltEnabled && (tilt.rx !== 0 || tilt.ry !== 0)
+                  ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+                  : undefined,
             }}
             className="chassis-3d rounded-[26px] sm:rounded-[32px] p-3.5 sm:p-6 flex flex-col flex-1 lg:flex-initial justify-between gap-3 sm:gap-4 max-h-full"
           >

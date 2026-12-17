@@ -621,7 +621,7 @@ export default function App() {
       {/* Custom In-App Reset Confirmation Dialog */}
       {resetConfirmOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#2b1508]/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#2b1508]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-dialog-title"
@@ -629,25 +629,28 @@ export default function App() {
             if (e.target === e.currentTarget) setResetConfirmOpen(false);
           }}
         >
-          <div className="w-full max-w-sm rounded-3xl bg-[#FFF9F2] p-6 shadow-2xl border-2 border-[#F2B888] animate-pop-in">
-            <h3 id="reset-dialog-title" className="text-lg font-black text-[#3d2112]">
+          <div className="w-[92vw] max-w-xl max-h-[88dvh] overflow-y-auto rounded-[28px] bg-[#FFF9F2] p-5 sm:p-7 shadow-2xl border-2 border-[#F2B888] animate-pop-in">
+            <h3
+              id="reset-dialog-title"
+              className="text-[50px] font-black text-[#3d2112] leading-[1.12] tracking-[-0.03em] text-center"
+            >
               ยืนยันเริ่มรอบใหม่?
             </h3>
-            <p className="mt-2 text-sm text-[#7a543d] leading-relaxed">
+            <p className="mt-3 text-[50px] font-bold text-[#7a543d] leading-[1.18] tracking-[-0.03em] text-center">
               รายการที่บันทึกไว้ทั้งหมด ({items.length} รายการ) ในรอบนี้จะถูกลบออกจากอุปกรณ์
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <button
                 type="button"
                 onClick={() => setResetConfirmOpen(false)}
-                className="keycap-3d keycap-soft min-h-[48px] rounded-2xl font-bold text-sm cursor-pointer"
+                className="keycap-3d keycap-soft min-h-[82px] px-4 py-2 rounded-2xl font-black text-[50px] leading-[1.08] tracking-[-0.03em] cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="button"
                 onClick={confirmReset}
-                className="keycap-3d keycap-orange min-h-[48px] rounded-2xl font-black text-sm cursor-pointer"
+                className="keycap-3d keycap-orange min-h-[82px] px-4 py-2 rounded-2xl font-black text-[50px] leading-[1.08] tracking-[-0.03em] cursor-pointer"
               >
                 ล้างทั้งหมด
               </button>

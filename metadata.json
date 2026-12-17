@@ -1,0 +1,6 @@
+{
+  "name": "Retro Total 3D — เครื่องคิดเลขราคาสินค้า",
+  "description": "เครื่องคิดเลขคำนวณราคาต่อหน่วยและจำนวนแบบ 3D ทันสมัย รองรับการใช้งานออฟไลน์และติดตั้งเป็นแอปบนมือถือ (PWA)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

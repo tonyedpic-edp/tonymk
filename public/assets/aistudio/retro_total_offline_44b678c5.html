@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f47b20">
+<title>Retro Total — Price Calculator</title>
+<style>
+:root{--orange:#f47b20;--deep:#c94f12;--cream:#fff8ef;--ink:#3c2418;--muted:#8f7868;--white:#fff;--shadow:0 5px 0 #c95b19,0 9px 18px #9b451b30}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column;background:linear-gradient(145deg,#fffaf3,#ffe8d2);overflow:hidden}
+.top{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:clamp(10px,2.5vw,18px);gap:9px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:1000;letter-spacing:.06em;font-size:clamp(17px,4vw,23px);color:var(--deep);text-shadow:1px 2px 0 #ffd1a9}
+.logo small{display:block;font-size:9px;letter-spacing:.2em;color:#9e6748}
+.reset{border:0;border-radius:13px;padding:9px 13px;background:#fff;color:#b54a18;font-weight:800;box-shadow:0 3px 0 #edc5a5;cursor:pointer}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.field{border:2px solid #f2c8a6;border-radius:16px;padding:10px 12px;background:#fff4e9;box-shadow:inset 0 2px 5px #a64e1710;min-width:0;transition:.12s}
+.field.active{background:#fff;border:3px solid var(--orange);box-shadow:0 0 0 3px #f47b2020,inset 0 2px 5px #a64e1710}
+.field label{display:block;font-size:clamp(11px,2.7vw,13px);font-weight:800;color:#95664b;margin-bottom:4px}
+.value{width:100%;font-size:clamp(24px,6vw,34px);font-weight:950;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#472817;min-height:38px}
+.field.active .value{color:#d95b12}
+.hint{font-size:10px;color:#a07d68;margin-top:3px}
+.summary-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.line-total{background:linear-gradient(145deg,#ff9a43,#ed6817);border-radius:16px;padding:9px 11px;color:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0}
+.line-total .caption{font-size:clamp(10px,2.6vw,12px);font-weight:800;opacity:.95}
+.line-total .amount{font-size:clamp(22px,5.5vw,32px);font-weight:1000;letter-spacing:-.03em;white-space:nowrap}
+.saved-open{border:2px solid #efbd96;border-radius:16px;background:linear-gradient(145deg,#fffefa,#ffead8);color:#9e4318;box-shadow:0 4px 0 #d9a27b,0 7px 12px #8c391e18;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:clamp(12px,3vw,15px);font-weight:950;cursor:pointer}
+.saved-open:active{transform:translateY(2px);box-shadow:0 2px 0 #d9a27b}
+.saved-open .saved-count{font-size:11px;font-weight:800;color:#a77a5d}
+.list-wrap{flex:1;min-height:48px;overflow:auto;border-radius:14px;background:#fff9f2;border:1px solid #f2d5bf;padding:7px 9px}
+.list-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;color:#95664b;padding:1px 2px 5px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 2px;border-top:1px solid #f5e4d7;font-size:12px}
+.item strong{font-size:14px;color:#4a2b19}
+.item .detail{color:#997c69;font-size:10px}
+.item .sum{font-weight:950;font-size:14px;color:#c95616;white-space:nowrap}
+.empty{text-align:center;color:#b39a87;font-size:11px;padding:7px}
+.actions{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));background:#fbe4d1}
+.save,.grand{width:100%;min-width:0;min-height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.save{border:0;padding:8px 5px;background:linear-gradient(180deg,#ff9b43,#ed6817);color:white;font-size:clamp(14px,3.8vw,17px);font-weight:1000;box-shadow:0 4px 0 #bd4e13,0 7px 12px #9b451b30;cursor:pointer}
+.save:active,.key:active{transform:translateY(3px);box-shadow:0 2px 0 #bd4e13}
+.grand{background:#fff;border:2px solid #f3c7a4;padding:5px 6px}
+.grand label{display:block;font-size:10px;color:#99745d;font-weight:900}
+.grand strong{font-size:clamp(17px,4.5vw,21px);font-weight:1000;color:#c95616;white-space:nowrap}
+.modal-backdrop{position:fixed;inset:0;z-index:20;background:#28170fc2;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,520px);max-height:min(82dvh,720px);display:flex;flex-direction:column;background:#fff8ef;border:3px solid #f28a39;border-radius:22px;box-shadow:0 14px 45px #1e100c70;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#ff9a43,#ed6817);color:white}
+.modal-head strong{font-size:17px}
+.modal-close{border:0;border-radius:10px;background:#fff3e8;color:#a84916;font-size:20px;font-weight:900;width:36px;height:36px}
+.modal-total{padding:10px 16px;background:#fff0e2;display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#8b4b25}
+.modal-total strong{font-size:20px;color:#c95616}
+.modal-list{overflow:auto;padding:8px 14px 14px}
+.modal-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 3px;border-bottom:1px solid #f0d9c7}
+.modal-item strong{font-size:15px}.modal-item small{display:block;color:#9b7a64;font-size:11px;margin-top:2px}
+.modal-item b{font-size:15px;color:#c95616;white-space:nowrap}
+.modal-empty{text-align:center;color:#a98c77;padding:30px 10px;font-size:13px}
+.keypad{flex:0 0 39%;min-height:220px;background:linear-gradient(145deg,#f78a32,#e96919);padding:10px clamp(10px,3vw,18px) max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -5px 18px #a74a1c20}
+.pad-top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em}
+.keys{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px;min-height:0}
+.key{border:0;border-radius:14px;background:linear-gradient(180deg,#fffefa,#ffead8);color:#69371d;font-size:clamp(21px,6vw,29px);font-weight:950;box-shadow:0 4px 0 #c85b20,0 7px 12px #8c391e30;cursor:pointer;touch-action:manipulation}
+.key.utility{background:linear-gradient(180deg,#ffd7b5,#ffc18e);color:#9e4318}
+.key.zero{grid-column:span 4}
+.key.enter{background:linear-gradient(180deg,#ffe2c8,#ffc18e);font-size:17px}
+@media(min-height:780px){.top{gap:11px}.field{padding:12px 14px}.keypad{flex-basis:40%}}
+@media(max-height:650px){.top{gap:5px;padding:8px}.keypad{flex-basis:38%;min-height:190px;padding:7px 10px}.field{padding:6px 9px}.line-total{padding:6px 9px}.save,.grand{min-height:46px}.actions{padding-top:6px}.keys{gap:5px}.key{border-radius:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <main class="top">
+  <header class="brand"><div class="logo">RETRO TOTAL<small>PRICE • QUANTITY • TOTAL</small></div><button class="reset" id="reset">↻ เริ่มใหม่</button></header>
+  <section class="fields">
+   <div class="field active" id="priceField" data-field="price"><label>ราคาต่อหน่วย</label><div class="value" id="priceValue">0</div><div class="hint">แตะเพื่อกรอกราคา</div></div>
+   <div class="field" id="qtyField" data-field="qty"><label>จำนวน</label><div class="value" id="qtyValue">0</div><div class="hint">แตะเพื่อกรอกจำนวน</div></div>
+  </section>
+  <section class="summary-row">
+   <button class="saved-open" id="openSaved"><span>▤ รายการที่บันทึกแล้ว</span><span class="saved-count" id="count">0 รายการ · แตะเพื่อดู</span></button>
+   <div class="line-total"><div class="caption">รวมราคาสินค้ารายการนี้</div><div class="amount" id="lineTotal">0.00</div></div>
+  </section>
+ </main>
+ <section class="keypad">
+  <div class="pad-top"><span>▣ NUMERIC KEYPAD</span><span id="activeLabel">กำลังกรอก: ราคา</span></div>
+  <div class="keys">
+   <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button><button class="key utility" data-key="clear">C</button>
+   <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button><button class="key utility" data-key="back">⌫</button>
+   <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button><button class="key" data-key=".">.</button>
+   <button class="key zero" data-key="0">0</button>
+  </div>
+ </section>
+ <div class="actions">
+  <button class="save" id="save">＋ บันทึกรายการ</button>
+  <div class="grand"><label>ยอดรวมทั้งหมด</label><strong id="grandTotal">0.00</strong></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <section class="modal">
+  <header class="modal-head"><strong id="modalTitle">รายการที่บันทึกแล้ว</strong><button class="modal-close" id="closeModal" aria-label="ปิด">×</button></header>
+  <div class="modal-total"><span>ยอดรวมทั้งหมด</span><strong id="modalGrand">0.00</strong></div>
+  <div class="modal-list" id="modalItems"></div>
+ </section>
+</div>
+<script>
+(()=>{
+ const STORAGE='retro-total-items-v1';
+ let active='price', price='0', qty='0', items=[];
+ const $=id=>document.getElementById(id);
+ const fmt=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const total=()=>items.reduce((s,x)=>s+x.price*x.qty,0);
+ function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(items))}catch(e){alert('ไม่สามารถบันทึกข้อมูลในอุปกรณ์นี้ได้ กรุณาตรวจสอบพื้นที่จัดเก็บ')}} 
+ function render(){
+  $('priceValue').textContent=price; $('qtyValue').textContent=qty;
+  $('lineTotal').textContent=fmt((Number(price)||0)*(Number(qty)||0));
+  $('grandTotal').textContent=fmt(total()); $('count').textContent=items.length+' รายการ';
+  $('activeLabel').textContent='กำลังกรอก: '+(active==='price'?'ราคา':'จำนวน');
+  $('priceField').classList.toggle('active',active==='price'); $('qtyField').classList.toggle('active',active==='qty');
+  $('modalGrand').textContent=fmt(total());
+  $('modalItems').innerHTML=items.length?items.map((x,i)=>`<div class="modal-item"><div><strong>รายการที่ ${i+1}</strong><small>ราคาต่อหน่วย ${fmt(x.price)} × จำนวน ${x.qty}</small></div><b>${fmt(x.price*x.qty)}</b></div>`).join(''):'<div class="modal-empty">ยังไม่มีรายการที่บันทึกไว้</div>';
+ }
+ function append(k){
+  let v=active==='price'?price:qty;
+  if(k==='clear')v='0';
+  else if(k==='back')v=v.length>1?v.slice(0,-1):'0';
+  else if(k==='.') {if(active==='qty')return;if(!v.includes('.'))v+='.'}
+  else {v=(v==='0')?k:v+k;if(v.length>12)return}
+  if(active==='price')price=v;else qty=v;
+  render();
+ }
+ document.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('click',()=>{active=el.dataset.field;render()}));
+ document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>append(el.dataset.key)));
+ $('openSaved').addEventListener('click',()=>{$('savedModal').classList.add('show')});
+ $('closeModal').addEventListener('click',()=>$('savedModal').classList.remove('show'));
+ $('savedModal').addEventListener('click',e=>{if(e.target===$('savedModal'))$('savedModal').classList.remove('show')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('savedModal').classList.remove('show')});
+ $('save').addEventListener('click',()=>{
+  const p=Number(price),q=Number(qty);
+  if(!Number.isFinite(p)||p<=0||!Number.isFinite(q)||q<=0){alert('กรุณากรอกราคาต่อหน่วยและจำนวนให้มากกว่า 0');return}
+  items.push({price:p,qty:q,createdAt:Date.now()});persist();
+  price='0';qty='0';active='price';render();
+ });
+ $('reset').addEventListener('click',()=>{
+  if(!items.length && price==='0' && qty==='0'){return}
+  if(confirm('ยืนยันเริ่มรอบใหม่? รายการที่บันทึกไว้ทั้งหมดในรอบนี้จะถูกลบจากอุปกรณ์')){items=[];price='0';qty='0';active='price';persist();render()}
+ });
+ try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'[]');if(Array.isArray(saved))items=saved.filter(x=>Number.isFinite(x.price)&&Number.isFinite(x.qty))}catch(e){items=[]}
+ render();
+})();
+</script>
+</body>
+</html>

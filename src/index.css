@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Anuphan", "Outfit", system-ui, -apple-system, sans-serif;
+    --font-display: "Outfit", "Anuphan", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #eef1f6;
+    color: #141720;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spatial Studio Backdrop */
+.spatial-canvas {
+  background-color: #eef1f6;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 90, 31, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 86% 84%, rgba(59, 130, 246, 0.09) 0%, transparent 44%),
+    linear-gradient(180deg, #f4f6fa 0%, #e7ebf2 100%);
+}
+
+/* 3D Perspective Stage */
+.stage-3d {
+  perspective: 1400px;
+}
+
+/* Sculpted 3D Hardware Chassis */
+.chassis-3d {
+  background: linear-gradient(165deg, #ffffff 0%, #f1f4f9 55%, #e5e9f2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 24px 48px -14px rgba(17, 23, 38, 0.18),
+    0 8px 0 0 #cfd6e3,
+    0 12px 20px -4px rgba(17, 23, 38, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Recessed 3D OLED Display Module */
+.oled-3d {
+  background: linear-gradient(160deg, #1b1f2b 0%, #10131b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Tactile 3D Extruded Keycaps */
+.keycap-3d {
+  position: relative;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 120ms ease;
+}
+
+.keycap-light {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f4f9 100%);
+  color: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 5px 0 0 #cbd3e1,
+    0 8px 14px -4px rgba(17, 23, 38, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.keycap-light:hover {
+  filter: brightness(1.02);
+}
+
+.keycap-light:active,
+.keycap-light[data-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 0 #cbd3e1,
+    0 3px 6px -2px rgba(17, 23, 38, 0.14),
+    inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.keycap-slate {
+  background: linear-gradient(180deg, #2d3343 0%, #1e2330 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 5px 0 0 #10131b,
+    0 8px 14px -4px rgba(15, 18, 28, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+
+.keycap-slate:active,
+.keycap-slate[data-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 0 #10131b,
+    0 3px 6px -2px rgba(15, 18, 28, 0.3),
+    inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.keycap-orange {
+  background: linear-gradient(180deg, #ff7438 0%, #ff5114 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 5px 0 0 #bf3506,
+    0 10px 18px -4px rgba(255, 81, 20, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.keycap-orange:active,
+.keycap-orange[data-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 0 #bf3506,
+    0 4px 8px -2px rgba(255, 81, 20, 0.32),
+    inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.keycap-lime {
+  background: linear-gradient(180deg, #c3fb3c 0%, #a5e614 100%);
+  color: #141a06;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 5px 0 0 #70a306,
+    0 10px 18px -4px rgba(132, 204, 22, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.keycap-lime:active,
+.keycap-lime[data-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 0 #70a306,
+    0 3px 6px -2px rgba(132, 204, 22, 0.28),
+    inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+/* 3D Receipt Card Stack */
+.receipt-3d {
+  background: linear-gradient(170deg, #ffffff 0%, #f8f9fc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 20px 40px -14px rgba(17, 23, 38, 0.14),
+    0 7px 0 0 #d5dce7,
+    inset 0 2px 3px rgba(255, 255, 255, 1);
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shakeX 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chassis-3d,
+  .keycap-3d,
+  .animate-shake,
+  .animate-pop-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

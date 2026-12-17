@@ -305,7 +305,7 @@ export default function App() {
     {label: '4', value: '4', variant: 'ivory', ariaLabel: 'เลข 4'},
     {label: '5', value: '5', variant: 'ivory', ariaLabel: 'เลข 5'},
     {label: '6', value: '6', variant: 'ivory', ariaLabel: 'เลข 6'},
-    {label: <Delete className="w-[clamp(22px,min(6vw,3.3dvh),32px)] h-[clamp(22px,min(6vw,3.3dvh),32px)] lg:w-7 lg:h-7 stroke-[2.5]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
+    {label: <Delete className="w-[clamp(24px,min(6.4vw,3.6dvh),34px)] h-[clamp(24px,min(6.4vw,3.6dvh),34px)] lg:w-7 lg:h-7 stroke-[2.5]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
     {label: '1', value: '1', variant: 'ivory', ariaLabel: 'เลข 1'},
     {label: '2', value: '2', variant: 'ivory', ariaLabel: 'เลข 2'},
     {label: '3', value: '3', variant: 'ivory', ariaLabel: 'เลข 3'},
@@ -507,8 +507,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* MIDDLE SECTION (36% mobile height): Expanded Ergonomic 3D Numeric Keypad */}
-            <div className="h-[36%] lg:h-auto lg:flex-initial min-h-0 keypad-deck-3d px-3 pt-2 pb-2.5 sm:px-5 sm:pt-3 sm:pb-3.5 lg:py-4 flex flex-col gap-1.5 lg:gap-2 overflow-hidden">
+            {/* MIDDLE SECTION (42% mobile height): Expanded Ergonomic 3D Numeric Keypad */}
+            <div className="h-[42%] lg:h-auto lg:flex-initial min-h-0 keypad-deck-3d px-3 pt-2 pb-2.5 sm:px-5 sm:pt-3 sm:pb-3.5 lg:py-4 flex flex-col gap-1.5 lg:gap-2 overflow-hidden">
               <div className="flex items-center justify-between text-white px-0.5 shrink-0">
                 <span className="text-[11px] sm:text-[12px] lg:text-[13px] font-black tracking-wider uppercase leading-none">
                   ▣ NUMERIC KEYPAD
@@ -530,7 +530,7 @@ export default function App() {
                       btn.variant === 'amber' ? 'keycap-amber' : 'keycap-ivory'
                     } ${
                       btn.span4 ? 'col-span-4' : ''
-                    } h-full min-h-0 lg:h-[66px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(22px,min(7vw,4dvh),38px)] lg:text-[36px] font-black leading-none flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                    } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                   >
                     {btn.label}
                   </button>
@@ -538,14 +538,14 @@ export default function App() {
               </div>
             </div>
 
-            {/* BOTTOM SECTION (24% mobile height — reduced 20%): Save & Grand Total Cards */}
-            <div className="h-[24%] lg:h-auto shrink-0 bg-[#FCE2CC] px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:py-4 sm:px-5 grid grid-cols-2 gap-2.5 sm:gap-3 border-t border-[#F4C9A4] overflow-hidden">
+            {/* BOTTOM SECTION (18% mobile height — reduced 20%): Save & Grand Total Cards */}
+            <div className="h-[18%] lg:h-auto shrink-0 bg-[#FCE2CC] px-3 pt-1.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:py-4 sm:px-5 grid grid-cols-2 gap-2.5 sm:gap-3 border-t border-[#F4C9A4] overflow-hidden">
               <button
                 type="button"
                 onClick={handleSaveItem}
-                className="keycap-3d keycap-orange h-full min-h-0 lg:h-[86px] rounded-[16px] sm:rounded-[20px] font-display text-[clamp(17px,min(4.8vw,2.6dvh),26px)] lg:text-[24px] font-black flex flex-col items-center justify-center gap-1 px-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
+                className="keycap-3d keycap-orange h-full min-h-0 lg:h-[68px] rounded-[15px] sm:rounded-[18px] font-display text-[clamp(16px,min(4.5vw,2.3dvh),24px)] lg:text-[22px] font-black flex flex-col lg:flex-row items-center justify-center gap-0.5 sm:gap-1 lg:gap-2 px-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
               >
-                <Plus className="w-[clamp(22px,min(6.5vw,3.4dvh),36px)] h-[clamp(22px,min(6.5vw,3.4dvh),36px)] lg:w-7 lg:h-7 stroke-[3] shrink-0" aria-hidden="true" />
+                <Plus className="w-[clamp(20px,min(5.5vw,2.8dvh),30px)] h-[clamp(20px,min(5.5vw,2.8dvh),30px)] lg:w-6 lg:h-6 stroke-[3] shrink-0" aria-hidden="true" />
                 <span className="leading-tight text-center">บันทึกรายการ</span>
               </button>
 
@@ -554,12 +554,12 @@ export default function App() {
                 onClick={() => {
                   if (window.innerWidth < 1024) setMobileSheetOpen(true);
                 }}
-                className="h-full min-h-0 lg:h-[86px] rounded-[16px] sm:rounded-[20px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-2.5 py-1.5 flex flex-col items-center justify-center gap-1 text-center overflow-hidden cursor-pointer lg:cursor-default"
+                className="h-full min-h-0 lg:h-[68px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-2.5 py-1 flex flex-col items-center justify-center gap-0.5 text-center overflow-hidden cursor-pointer lg:cursor-default"
               >
-                <span className="text-[clamp(14px,min(3.8vw,2.1dvh),20px)] lg:text-[17px] font-black text-[#966C52] leading-tight">
+                <span className="text-[clamp(13px,min(3.6vw,1.9dvh),18px)] lg:text-[15px] font-black text-[#966C52] leading-tight">
                   ยอดรวมทั้งหมด
                 </span>
-                <span className="font-num text-[clamp(24px,min(7vw,4dvh),40px)] lg:text-[34px] font-black leading-none text-[#D65111] truncate max-w-full">
+                <span className="font-num text-[clamp(22px,min(6.4vw,3.5dvh),36px)] lg:text-[30px] font-black leading-none text-[#D65111] truncate max-w-full">
                   {formatMoney(grandTotal)}
                 </span>
               </button>

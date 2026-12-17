@@ -1,8 +1,6 @@
 import {
-  ArrowLeftRight,
-  Box,
   Delete,
-  ListChecks,
+  LayoutList,
   Plus,
   RotateCcw,
   Volume2,
@@ -16,7 +14,6 @@ import {playKeyClick} from './utils/sound';
 
 const STORAGE_KEY = 'retro-total-items-v1';
 const SOUND_STORAGE_KEY = 'retro-total-sound-v1';
-const TILT_STORAGE_KEY = 'retro-total-tilt-v1';
 
 type ActiveField = 'price' | 'qty';
 
@@ -61,13 +58,6 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     try {
       return localStorage.getItem(SOUND_STORAGE_KEY) !== 'off';
-    } catch {
-      return true;
-    }
-  });
-  const [tiltEnabled, setTiltEnabled] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(TILT_STORAGE_KEY) !== 'off';
     } catch {
       return true;
     }
@@ -128,12 +118,6 @@ export default function App() {
       setPressedKey(key);
       window.setTimeout(() => setPressedKey((prev) => (prev === key ? null : prev)), 110);
 
-      if (key === 'switch') {
-        triggerSound('utility');
-        setActiveField((prev) => (prev === 'price' ? 'qty' : 'price'));
-        return;
-      }
-
       if (key === 'clear') {
         triggerSound('clear');
         if (activeField === 'price') setPrice('0');
@@ -162,11 +146,6 @@ export default function App() {
 
       triggerSound('digit');
       const appendDigits = (current: string) => {
-        if (key === '00') {
-          if (current === '0') return '0';
-          if (current.length + 2 > 12) return current;
-          return `${current}00`;
-        }
         const next = current === '0' ? key : `${current}${key}`;
         return next.length > 12 ? current : next;
       };
@@ -257,17 +236,6 @@ export default function App() {
     if (next) playKeyClick('digit');
   };
 
-  const toggleTilt = () => {
-    const next = !tiltEnabled;
-    setTiltEnabled(next);
-    if (!next) setTilt({rx: 0, ry: 0});
-    try {
-      localStorage.setItem(TILT_STORAGE_KEY, next ? 'on' : 'off');
-    } catch {
-      // ignore
-    }
-  };
-
   // Physical Keyboard Support
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -293,11 +261,11 @@ export default function App() {
         handleKeyPress('clear');
       } else if (e.key === 'Tab') {
         e.preventDefault();
-        handleKeyPress('switch');
+        setActiveField((prev) => (prev === 'price' ? 'qty' : 'price'));
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (activeField === 'price' && Number(price) > 0 && Number(qty) <= 0) {
-          handleKeyPress('switch');
+          setActiveField('qty');
         } else {
           handleSaveItem();
         }
@@ -309,13 +277,13 @@ export default function App() {
   }, [activeField, handleKeyPress, handleSaveItem, mobileSheetOpen, price, qty, resetConfirmOpen]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!tiltEnabled || e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || window.innerWidth < 1024) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-y * 5.5).toFixed(2)),
-      ry: Number((x * 6.5).toFixed(2)),
+      rx: Number((-y * 4.5).toFixed(2)),
+      ry: Number((x * 5.5).toFixed(2)),
     });
   };
 
@@ -323,273 +291,280 @@ export default function App() {
     setTilt({rx: 0, ry: 0});
   };
 
-  const keypadRows: Array<
-    Array<{
-      label: React.ReactNode;
-      value: string;
-      variant: 'light' | 'slate' | 'orange';
-      ariaLabel: string;
-    }>
-  > = [
-    [
-      {label: '7', value: '7', variant: 'light', ariaLabel: 'เลข 7'},
-      {label: '8', value: '8', variant: 'light', ariaLabel: 'เลข 8'},
-      {label: '9', value: '9', variant: 'light', ariaLabel: 'เลข 9'},
-      {label: 'C', value: 'clear', variant: 'slate', ariaLabel: 'ล้างช่องที่เลือก'},
-    ],
-    [
-      {label: '4', value: '4', variant: 'light', ariaLabel: 'เลข 4'},
-      {label: '5', value: '5', variant: 'light', ariaLabel: 'เลข 5'},
-      {label: '6', value: '6', variant: 'light', ariaLabel: 'เลข 6'},
-      {label: <Delete className="w-5 h-5 mx-auto" />, value: 'back', variant: 'slate', ariaLabel: 'ลบตัวเลข'},
-    ],
-    [
-      {label: '1', value: '1', variant: 'light', ariaLabel: 'เลข 1'},
-      {label: '2', value: '2', variant: 'light', ariaLabel: 'เลข 2'},
-      {label: '3', value: '3', variant: 'light', ariaLabel: 'เลข 3'},
-      {label: '.', value: '.', variant: 'light', ariaLabel: 'จุดทศนิยม'},
-    ],
-    [
-      {label: '0', value: '0', variant: 'light', ariaLabel: 'เลข 0'},
-      {label: '00', value: '00', variant: 'light', ariaLabel: 'เลข 00'},
-      {
-        label: (
-          <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold">
-            <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
-            <span>สลับช่อง</span>
-          </span>
-        ),
-        value: 'switch',
-        variant: 'slate',
-        ariaLabel: 'สลับช่องราคาและจำนวน',
-      },
-    ],
+  const keypadButtons: Array<{
+    label: React.ReactNode;
+    value: string;
+    variant: 'ivory' | 'amber';
+    span4?: boolean;
+    ariaLabel: string;
+  }> = [
+    {label: '7', value: '7', variant: 'ivory', ariaLabel: 'เลข 7'},
+    {label: '8', value: '8', variant: 'ivory', ariaLabel: 'เลข 8'},
+    {label: '9', value: '9', variant: 'ivory', ariaLabel: 'เลข 9'},
+    {label: 'C', value: 'clear', variant: 'amber', ariaLabel: 'ล้างช่องที่เลือก'},
+    {label: '4', value: '4', variant: 'ivory', ariaLabel: 'เลข 4'},
+    {label: '5', value: '5', variant: 'ivory', ariaLabel: 'เลข 5'},
+    {label: '6', value: '6', variant: 'ivory', ariaLabel: 'เลข 6'},
+    {label: <Delete className="w-7 h-7 stroke-[2.4]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
+    {label: '1', value: '1', variant: 'ivory', ariaLabel: 'เลข 1'},
+    {label: '2', value: '2', variant: 'ivory', ariaLabel: 'เลข 2'},
+    {label: '3', value: '3', variant: 'ivory', ariaLabel: 'เลข 3'},
+    {label: '.', value: '.', variant: 'ivory', ariaLabel: 'จุดทศนิยม'},
+    {label: '0', value: '0', variant: 'ivory', span4: true, ariaLabel: 'เลข 0'},
   ];
 
   return (
-    <div className="spatial-canvas min-h-[100dvh] lg:min-h-screen flex flex-col text-slate-900">
-      {/* Compact Header */}
-      <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-3 shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF7438] to-[#FF4A0D] shadow-md shadow-[#FF5A1F]/25 flex items-center justify-center shrink-0">
-            <span className="font-display text-white font-black text-base tracking-tight">RT</span>
+    <div className="spatial-canvas h-[100dvh] lg:min-h-screen lg:h-auto flex flex-col overflow-hidden lg:overflow-visible text-[#3d2112]">
+      {/* Desktop Header Bar (Hidden on mobile where brand header sits cleanly inside calculator top section) */}
+      <header className="hidden lg:flex w-full max-w-6xl mx-auto px-6 pt-5 pb-2 items-center justify-between gap-4 shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FF8733] to-[#EA5410] shadow-md shadow-[#EA5410]/25 flex items-center justify-center">
+            <span className="font-display text-white font-black text-base">RT</span>
           </div>
-          <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap truncate">
-            Retro Total
-          </span>
+          <div>
+            <div className="font-display text-xl font-black tracking-wide text-[#C94F12] leading-none">
+              RETRO TOTAL
+            </div>
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#9E6748] mt-1">
+              PRICE · QUANTITY · TOTAL
+            </div>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={toggleTilt}
-            className={`hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-              tiltEnabled
-                ? 'bg-white text-slate-900 border-slate-300 shadow-xs'
-                : 'bg-slate-200/70 text-slate-600 border-transparent'
-            }`}
-            aria-label={tiltEnabled ? 'ปิดเอียง 3D' : 'เปิดเอียง 3D'}
-            title="เอียงมุมมอง 3D"
-          >
-            <Box className="w-4 h-4" aria-hidden="true" />
-            <span>3D {tiltEnabled ? 'เปิด' : 'ปิด'}</span>
-          </button>
-
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={toggleSound}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white/90 border border-slate-200/90 text-slate-700 hover:bg-white transition-colors cursor-pointer shadow-xs"
+            className="keycap-3d keycap-soft min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center cursor-pointer"
             aria-label={soundEnabled ? 'ปิดเสียงปุ่มกด' : 'เปิดเสียงปุ่มกด'}
-            title={soundEnabled ? 'ปิดเสียงปุ่มกด' : 'เปิดเสียงปุ่มกด'}
           >
-            {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
+            {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 opacity-55" />}
           </button>
-
           <button
             type="button"
             onClick={handleRequestReset}
-            className="min-h-[44px] px-3 rounded-xl bg-white/90 border border-slate-200/90 text-slate-700 hover:bg-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shadow-xs"
-            aria-label="เริ่มใหม่"
+            className="keycap-3d keycap-soft min-h-[44px] px-4 rounded-2xl text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden sm:inline">เริ่มใหม่</span>
+            <span>เริ่มใหม่</span>
           </button>
-
           <PWAInstallButton />
         </div>
       </header>
 
-      {/* Main Content Area: Full 100dvh ergonomic layout on mobile, 2-column 3D studio on desktop */}
-      <main className="flex-1 min-h-0 w-full max-w-6xl mx-auto px-3 sm:px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:py-6 flex flex-col lg:grid lg:grid-cols-12 lg:gap-8 lg:items-stretch">
-        {/* Left Column: 3D Tactile Calculator Chassis */}
-        <section className="stage-3d flex-1 min-h-0 lg:col-span-7 flex flex-col justify-center">
+      {/* Main Responsive Stage: Mobile full-bleed 100dvh balanced layout | Desktop 2-column 3D Studio */}
+      <main className="flex-1 min-h-0 w-full lg:max-w-6xl lg:mx-auto lg:px-6 lg:py-4 flex flex-col lg:grid lg:grid-cols-12 lg:gap-8 lg:items-stretch">
+        {/* Calculator Column */}
+        <section className="stage-3d flex-1 min-h-0 lg:col-span-7 flex flex-col">
           <div
             onPointerMove={handlePointerMove}
             onPointerLeave={resetPointerTilt}
             style={{
               transform:
-                tiltEnabled && (tilt.rx !== 0 || tilt.ry !== 0)
+                tilt.rx !== 0 || tilt.ry !== 0
                   ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
                   : undefined,
             }}
-            className="chassis-3d rounded-[26px] sm:rounded-[32px] p-3.5 sm:p-6 flex flex-col flex-1 lg:flex-initial justify-between gap-3 sm:gap-4 max-h-full"
+            className="flex-1 min-h-0 flex flex-col justify-between lg:chassis-3d lg:rounded-[32px] lg:overflow-hidden"
           >
-            {/* Recessed 3D OLED Display */}
-            <div
-              className={`oled-3d rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col gap-3 shrink-0 ${
-                shakeDisplay ? 'animate-shake' : ''
-              }`}
-            >
-              {/* Dual Tactile Input Slots */}
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerSound('utility');
-                    setActiveField('price');
-                  }}
-                  className={`min-h-[72px] sm:min-h-[84px] text-left rounded-2xl px-3.5 py-2.5 transition-all cursor-pointer border ${
-                    activeField === 'price'
-                      ? 'bg-[#202636] border-[#FF5A1F] shadow-[0_0_0_2px_rgba(255,90,31,0.28)]'
-                      : 'bg-[#151924] border-slate-800 hover:border-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] sm:text-xs font-semibold text-slate-300">
-                      ราคาต่อหน่วย
-                    </span>
-                    <span
-                      className={`text-[10px] font-bold ${
-                        activeField === 'price' ? 'text-[#FF7438]' : 'text-slate-500'
-                      }`}
-                    >
-                      {activeField === 'price' ? 'กำลังกรอก' : 'แตะแก้ไข'}
-                    </span>
-                  </div>
-                  <div
-                    className={`font-num text-2xl sm:text-3xl font-extrabold mt-1 truncate ${
-                      activeField === 'price' ? 'text-white' : 'text-slate-300'
-                    }`}
-                  >
-                    {formatInputDisplay(price)}
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    triggerSound('utility');
-                    setActiveField('qty');
-                  }}
-                  className={`min-h-[72px] sm:min-h-[84px] text-left rounded-2xl px-3.5 py-2.5 transition-all cursor-pointer border ${
-                    activeField === 'qty'
-                      ? 'bg-[#202636] border-[#FF5A1F] shadow-[0_0_0_2px_rgba(255,90,31,0.28)]'
-                      : 'bg-[#151924] border-slate-800 hover:border-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] sm:text-xs font-semibold text-slate-300">
-                      จำนวน
-                    </span>
-                    <span
-                      className={`text-[10px] font-bold ${
-                        activeField === 'qty' ? 'text-[#FF7438]' : 'text-slate-500'
-                      }`}
-                    >
-                      {activeField === 'qty' ? 'กำลังกรอก' : 'แตะแก้ไข'}
-                    </span>
-                  </div>
-                  <div
-                    className={`font-num text-2xl sm:text-3xl font-extrabold mt-1 truncate ${
-                      activeField === 'qty' ? 'text-white' : 'text-slate-300'
-                    }`}
-                  >
-                    {formatInputDisplay(qty)}
-                  </div>
-                </button>
-              </div>
-
-              {/* Line Total Readout */}
-              <div className="flex items-baseline justify-between gap-3 pt-2 border-t border-slate-800/90">
-                <span className="text-xs sm:text-sm font-medium text-slate-400 whitespace-nowrap">
-                  รวมราคาสินค้ารายการนี้
-                </span>
-                <span className="font-num text-2xl sm:text-4xl font-extrabold tracking-tight text-[#B6F500] truncate">
-                  {formatMoney(lineTotal)}
-                </span>
-              </div>
-            </div>
-
-            {/* Mobile Saved Items + Grand Total Bar */}
-            <div className="grid grid-cols-2 gap-2.5 lg:hidden shrink-0">
-              <button
-                type="button"
-                onClick={() => setMobileSheetOpen(true)}
-                className="min-h-[52px] rounded-2xl bg-white border border-slate-200/90 px-3 py-2 flex items-center justify-between gap-2 text-left shadow-xs active:scale-[0.98] transition-transform cursor-pointer"
-              >
+            {/* Top Display Zone: Fills remaining breathing space cleanly on mobile */}
+            <div className="flex-1 min-h-0 flex flex-col justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 lg:p-6 gap-3">
+              {/* Mobile Brand & Actions Header */}
+              <div className="flex lg:hidden items-center justify-between gap-2 shrink-0">
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 truncate">
-                    รายการที่บันทึกแล้ว
+                  <div className="font-display text-[19px] sm:text-[22px] font-black tracking-wide text-[#C94F12] leading-none drop-shadow-[1px_2px_0_#ffd2ab] whitespace-nowrap">
+                    RETRO TOTAL
                   </div>
-                  <div className="text-[11px] text-slate-500 font-num truncate">
-                    {items.length} รายการ · แตะเพื่อดู
+                  <div className="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] text-[#9E6748] mt-1 whitespace-nowrap">
+                    PRICE · QUANTITY · TOTAL
                   </div>
                 </div>
-                <ListChecks className="w-4 h-4 text-[#FF5A1F] shrink-0" aria-hidden="true" />
-              </button>
 
-              <button
-                type="button"
-                onClick={() => setMobileSheetOpen(true)}
-                className="min-h-[52px] rounded-2xl bg-slate-900 text-white px-3 py-2 flex flex-col justify-center text-right shadow-xs active:scale-[0.98] transition-transform cursor-pointer"
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    className="keycap-3d keycap-soft min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center cursor-pointer"
+                    aria-label={soundEnabled ? 'ปิดเสียงปุ่มกด' : 'เปิดเสียงปุ่มกด'}
+                  >
+                    {soundEnabled ? <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 opacity-55" />}
+                  </button>
+                  <PWAInstallButton />
+                  <button
+                    type="button"
+                    onClick={handleRequestReset}
+                    className="keycap-3d keycap-soft min-h-[44px] px-2.5 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    aria-label="เริ่มใหม่"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                    <span>เริ่มใหม่</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Sculpted 3D Fields & Summary Cards */}
+              <div
+                className={`flex-1 min-h-0 flex flex-col justify-center gap-3 ${
+                  shakeDisplay ? 'animate-shake' : ''
+                }`}
               >
-                <span className="text-[10px] font-medium text-slate-400">ยอดรวมทั้งหมด</span>
-                <span className="font-num text-base sm:text-lg font-extrabold text-[#B6F500] truncate">
-                  {formatMoney(grandTotal)}
-                </span>
-              </button>
+                {/* Row 1: Two Large 3D Input Cards */}
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerSound('utility');
+                      setActiveField('price');
+                    }}
+                    className={`min-h-[104px] sm:min-h-[116px] rounded-[20px] px-3.5 py-3 text-left flex flex-col justify-between transition-all cursor-pointer ${
+                      activeField === 'price' ? 'field-3d-active' : 'field-3d-idle'
+                    }`}
+                  >
+                    <span className="text-sm sm:text-[15px] font-extrabold text-[#8B5C41]">
+                      ราคาต่อหน่วย
+                    </span>
+                    <div
+                      className={`font-num text-[34px] sm:text-[42px] font-black leading-none tracking-tight truncate my-1 ${
+                        activeField === 'price' ? 'text-[#E85812]' : 'text-[#3D2112]'
+                      }`}
+                    >
+                      {formatInputDisplay(price)}
+                    </div>
+                    <span className="text-xs font-semibold text-[#A07A63]">
+                      {activeField === 'price' ? 'กำลังกรอกราคา' : 'แตะเพื่อกรอกราคา'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerSound('utility');
+                      setActiveField('qty');
+                    }}
+                    className={`min-h-[104px] sm:min-h-[116px] rounded-[20px] px-3.5 py-3 text-left flex flex-col justify-between transition-all cursor-pointer ${
+                      activeField === 'qty' ? 'field-3d-active' : 'field-3d-idle'
+                    }`}
+                  >
+                    <span className="text-sm sm:text-[15px] font-extrabold text-[#8B5C41]">
+                      จำนวน
+                    </span>
+                    <div
+                      className={`font-num text-[34px] sm:text-[42px] font-black leading-none tracking-tight truncate my-1 ${
+                        activeField === 'qty' ? 'text-[#E85812]' : 'text-[#3D2112]'
+                      }`}
+                    >
+                      {formatInputDisplay(qty)}
+                    </div>
+                    <span className="text-xs font-semibold text-[#A07A63]">
+                      {activeField === 'qty' ? 'กำลังกรอกจำนวน' : 'แตะเพื่อกรอกจำนวน'}
+                    </span>
+                  </button>
+                </div>
+
+                {/* Row 2: Saved Items Trigger & Current Line Total */}
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setMobileSheetOpen(true)}
+                    className="lg:hidden card-3d-cream min-h-[86px] sm:min-h-[96px] rounded-[20px] px-3 py-3 flex flex-col items-center justify-center gap-1.5 text-center active:translate-y-1 transition-transform cursor-pointer"
+                  >
+                    <div className="inline-flex items-center gap-1.5 text-sm sm:text-[15px] font-black text-[#8F3D13]">
+                      <LayoutList className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>รายการที่บันทึกแล้ว</span>
+                    </div>
+                    <span className="text-xs font-bold text-[#A27457] font-num">
+                      {items.length} รายการ · แตะเพื่อดู
+                    </span>
+                  </button>
+
+                  <div className="hidden lg:flex card-3d-cream min-h-[96px] rounded-[20px] px-4 py-3 flex-col items-center justify-center gap-1.5 text-center">
+                    <div className="inline-flex items-center gap-1.5 text-[15px] font-black text-[#8F3D13]">
+                      <LayoutList className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>รายการที่บันทึกแล้ว</span>
+                    </div>
+                    <span className="text-xs font-bold text-[#A27457] font-num">
+                      {items.length} รายการ
+                    </span>
+                  </div>
+
+                  <div className="card-3d-orange min-h-[86px] sm:min-h-[96px] rounded-[20px] px-3.5 py-3 flex flex-col justify-between text-white">
+                    <span className="text-xs sm:text-sm font-bold text-white/95">
+                      รวมราคาสินค้ารายการนี้
+                    </span>
+                    <div className="font-num text-[28px] sm:text-[36px] font-black leading-none tracking-tight truncate">
+                      {formatMoney(lineTotal)}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* 3D Tactile Numeric Keypad */}
-            <div className="flex-1 min-h-[210px] lg:flex-initial grid grid-cols-4 grid-rows-4 gap-2 sm:gap-3">
-              {keypadRows.map((row, rIdx) =>
-                row.map((btn) => {
-                  const isWideSwitch = rIdx === 3 && btn.value === 'switch';
-                  const variantClass =
-                    btn.variant === 'slate' ? 'keycap-slate' : 'keycap-light';
-                  return (
+            {/* Bottom Hardware Deck: Fixed natural keycap height so buttons NEVER stretch awkwardly */}
+            <div className="shrink-0 flex flex-col">
+              {/* Orange 3D Keypad Housing */}
+              <div className="keypad-deck-3d px-3.5 pt-2.5 pb-3.5 sm:px-5 sm:pt-3 sm:pb-4 flex flex-col gap-2.5">
+                <div className="flex items-center justify-between text-white px-0.5">
+                  <span className="text-xs font-black tracking-wider uppercase">
+                    ▣ Numeric Keypad
+                  </span>
+                  <span className="text-xs sm:text-sm font-extrabold">
+                    กำลังกรอก: {activeField === 'price' ? 'ราคา' : 'จำนวน'}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2 sm:gap-2.5">
+                  {keypadButtons.map((btn) => (
                     <button
                       key={btn.value}
                       type="button"
                       data-pressed={pressedKey === btn.value ? 'true' : undefined}
                       onClick={() => handleKeyPress(btn.value)}
                       aria-label={btn.ariaLabel}
-                      className={`keycap-3d ${variantClass} ${
-                        isWideSwitch ? 'col-span-2' : ''
-                      } min-h-[48px] sm:min-h-[60px] rounded-2xl font-display text-xl sm:text-2xl font-extrabold flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]`}
+                      className={`keycap-3d ${
+                        btn.variant === 'amber' ? 'keycap-amber' : 'keycap-ivory'
+                      } ${
+                        btn.span4 ? 'col-span-4' : ''
+                      } h-[52px] sm:h-[58px] rounded-[15px] font-display text-[28px] sm:text-[32px] font-black flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                     >
                       {btn.label}
                     </button>
-                  );
-                }),
-              )}
-            </div>
+                  ))}
+                </div>
+              </div>
 
-            {/* Primary Save CTA */}
-            <button
-              type="button"
-              onClick={handleSaveItem}
-              className="keycap-3d keycap-orange min-h-[54px] sm:min-h-[60px] w-full rounded-2xl font-display text-base sm:text-lg font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-            >
-              <Plus className="w-5 h-5 stroke-[2.75]" aria-hidden="true" />
-              <span>บันทึกรายการนี้</span>
-            </button>
+              {/* Bottom Action Bar: Save CTA + Grand Total */}
+              <div className="bg-[#FCE2CC] px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:pb-4 sm:px-5 grid grid-cols-2 gap-3 border-t border-[#F4C9A4]">
+                <button
+                  type="button"
+                  onClick={handleSaveItem}
+                  className="keycap-3d keycap-orange min-h-[58px] sm:min-h-[62px] rounded-2xl font-display text-base sm:text-lg font-black inline-flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
+                >
+                  <Plus className="w-5 h-5 stroke-[3]" aria-hidden="true" />
+                  <span>บันทึกรายการ</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.innerWidth < 1024) setMobileSheetOpen(true);
+                  }}
+                  className="min-h-[58px] sm:min-h-[62px] rounded-2xl bg-white border-2 border-[#F0C29D] shadow-[0_4px_0_0_#dfae87] px-3 py-1.5 flex flex-col items-center justify-center text-center cursor-pointer lg:cursor-default"
+                >
+                  <span className="text-xs font-extrabold text-[#966C52]">
+                    ยอดรวมทั้งหมด
+                  </span>
+                  <span className="font-num text-[22px] sm:text-[26px] font-black leading-tight text-[#D65111] truncate max-w-full">
+                    {formatMoney(grandTotal)}
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Right Column (Desktop >= lg): Live 3D Receipt & Saved Items */}
+        {/* Desktop Right Column: Live 3D Saved Items Panel */}
         <aside className="hidden lg:flex lg:col-span-5 flex-col min-h-0">
-          <div className="receipt-3d rounded-[32px] p-6 h-full max-h-[660px] flex flex-col">
+          <div className="receipt-3d rounded-[32px] p-6 h-full max-h-[680px] flex flex-col">
             <SavedItemsPanel
               items={items}
               grandTotal={grandTotal}
@@ -603,7 +578,7 @@ export default function App() {
       {/* Mobile Bottom Sheet for Saved Items */}
       {mobileSheetOpen && (
         <div
-          className="fixed inset-0 z-40 lg:hidden bg-slate-950/55 backdrop-blur-sm flex items-end"
+          className="fixed inset-0 z-40 lg:hidden bg-[#2b1508]/60 backdrop-blur-sm flex items-end"
           role="dialog"
           aria-modal="true"
           aria-label="รายการที่บันทึกแล้ว"
@@ -611,7 +586,7 @@ export default function App() {
             if (e.target === e.currentTarget) setMobileSheetOpen(false);
           }}
         >
-          <div className="w-full h-[78dvh] rounded-t-3xl bg-[#F8FAFC] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl flex flex-col animate-pop-in">
+          <div className="w-full h-[80dvh] rounded-t-3xl bg-[#FFF8F0] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl border-t-2 border-[#F2B888] flex flex-col animate-pop-in">
             <SavedItemsPanel
               items={items}
               grandTotal={grandTotal}
@@ -627,7 +602,7 @@ export default function App() {
       {/* Custom In-App Reset Confirmation Dialog */}
       {resetConfirmOpen && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#2b1508]/60 backdrop-blur-sm flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="reset-dialog-title"
@@ -635,25 +610,25 @@ export default function App() {
             if (e.target === e.currentTarget) setResetConfirmOpen(false);
           }}
         >
-          <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-200 animate-pop-in">
-            <h3 id="reset-dialog-title" className="text-lg font-extrabold text-slate-900">
+          <div className="w-full max-w-sm rounded-3xl bg-[#FFF9F2] p-6 shadow-2xl border-2 border-[#F2B888] animate-pop-in">
+            <h3 id="reset-dialog-title" className="text-lg font-black text-[#3d2112]">
               ยืนยันเริ่มรอบใหม่?
             </h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-2 text-sm text-[#7a543d] leading-relaxed">
               รายการที่บันทึกไว้ทั้งหมด ({items.length} รายการ) ในรอบนี้จะถูกลบออกจากอุปกรณ์
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setResetConfirmOpen(false)}
-                className="min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm cursor-pointer"
+                className="keycap-3d keycap-soft min-h-[48px] rounded-2xl font-bold text-sm cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="button"
                 onClick={confirmReset}
-                className="keycap-3d keycap-orange min-h-[46px] rounded-xl font-bold text-sm cursor-pointer"
+                className="keycap-3d keycap-orange min-h-[48px] rounded-2xl font-black text-sm cursor-pointer"
               >
                 ล้างทั้งหมด
               </button>
@@ -667,7 +642,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-slate-900 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 whitespace-nowrap animate-pop-in pointer-events-none"
+          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-2xl bg-[#3d2112] text-white px-4 py-2.5 text-sm font-bold shadow-xl border border-[#7c4526] whitespace-nowrap animate-pop-in pointer-events-none"
         >
           {toastMessage}
         </div>

@@ -24,11 +24,12 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={handleClick}
-        className="keycap-3d keycap-orange min-h-[44px] inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+        className="keycap-3d keycap-orange min-h-[44px] inline-flex items-center gap-1 rounded-2xl px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
         aria-label="ติดตั้งแอปลงบนมือถือ"
       >
-        <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-        <span>ติดตั้งแอป</span>
+        <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+        <span className="sm:hidden">ติดตั้ง</span>
+        <span className="hidden sm:inline">ติดตั้งแอป</span>
       </button>
 
       {showGuide && (

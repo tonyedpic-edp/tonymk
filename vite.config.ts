@@ -21,7 +21,7 @@ export default defineConfig(({command}) => {
           short_name: 'RetroTotal',
           description: 'เครื่องคิดเลขคำนวณราคาต่อหน่วยและจำนวนแบบ 3D ทันสมัย รองรับการใช้งานออฟไลน์และติดตั้งเป็นแอปบนมือถือ (PWA)',
           theme_color: '#FF5A1F',
-          background_color: '#F2F4F8',
+          background_color: '#FFF6EC',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: './',

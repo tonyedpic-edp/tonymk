@@ -289,7 +289,7 @@ export default function App() {
   const keypadButtons: Array<{
     label: React.ReactNode;
     value: string;
-    variant: 'ivory' | 'amber' | 'orange';
+    variant: 'ivory' | 'amber' | 'orange' | 'yellow' | 'green';
     colSpan3?: boolean;
     ariaLabel: string;
   }> = [
@@ -309,7 +309,7 @@ export default function App() {
         <ArrowUpDown className="w-[clamp(24px,min(6.4vw,3.6dvh),34px)] h-[clamp(24px,min(6.4vw,3.6dvh),34px)] lg:w-7 lg:h-7 stroke-[2.5]" />
       ),
       value: '.',
-      variant: 'amber',
+      variant: 'yellow',
       ariaLabel: 'สลับช่องใส่ข้อมูล',
     },
     {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
@@ -320,7 +320,7 @@ export default function App() {
         </span>
       ),
       value: 'save',
-      variant: 'orange',
+      variant: 'green',
       ariaLabel: 'บันทึกรายการ',
     },
   ];
@@ -448,17 +448,7 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* 2. รวมราคา */}
-                <div className="h-full min-h-0 lg:h-[104px] card-3d-orange rounded-[14px] sm:rounded-[18px] px-2.5 sm:px-5 flex items-center justify-between gap-1.5 overflow-hidden text-white">
-                  <span className="text-[50px] font-black text-white/95 leading-[1.05] tracking-[-0.04em] shrink-0 whitespace-nowrap">
-                    รวมราคา
-                  </span>
-                  <div className="font-num text-[50px] font-black leading-none tracking-[-0.03em] truncate text-right min-w-0 flex-1">
-                    {formatMoney(lineTotal)}
-                  </div>
-                </div>
-
-                {/* 3. ราคาต่อหน่วย */}
+                {/* 2. ราคาต่อหน่วย */}
                 <button
                   type="button"
                   onClick={() => {
@@ -494,7 +484,7 @@ export default function App() {
                   </div>
                 </button>
 
-                {/* 4. จำนวน */}
+                {/* 3. จำนวน */}
                 <button
                   type="button"
                   onClick={() => {
@@ -529,6 +519,16 @@ export default function App() {
                     {formatInputDisplay(qty)}
                   </div>
                 </button>
+
+                {/* 4. รวมราคา */}
+                <div className="h-full min-h-0 lg:h-[104px] card-3d-orange rounded-[14px] sm:rounded-[18px] px-2.5 sm:px-5 flex items-center justify-between gap-1.5 overflow-hidden text-white">
+                  <span className="text-[50px] font-black text-white/95 leading-[1.05] tracking-[-0.04em] shrink-0 whitespace-nowrap">
+                    รวมราคา
+                  </span>
+                  <div className="font-num text-[50px] font-black leading-none tracking-[-0.03em] truncate text-right min-w-0 flex-1">
+                    {formatMoney(lineTotal)}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -563,11 +563,15 @@ export default function App() {
                     }}
                     aria-label={btn.ariaLabel}
                     className={`keycap-3d ${
-                      btn.variant === 'orange'
-                        ? 'keycap-orange'
-                        : btn.variant === 'amber'
-                          ? 'keycap-amber'
-                          : 'keycap-ivory'
+                      btn.variant === 'green'
+                        ? 'keycap-green'
+                        : btn.variant === 'yellow'
+                          ? 'keycap-yellow'
+                          : btn.variant === 'orange'
+                            ? 'keycap-orange'
+                            : btn.variant === 'amber'
+                              ? 'keycap-amber'
+                              : 'keycap-ivory'
                     } ${
                       btn.colSpan3 ? 'col-span-3' : ''
                     } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center px-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}

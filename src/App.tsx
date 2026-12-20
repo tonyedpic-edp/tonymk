@@ -300,13 +300,13 @@ export default function App() {
     {label: '4', value: '4', variant: 'ivory', ariaLabel: 'เลข 4'},
     {label: '5', value: '5', variant: 'ivory', ariaLabel: 'เลข 5'},
     {label: '6', value: '6', variant: 'ivory', ariaLabel: 'เลข 6'},
-    {label: <Delete className="w-[clamp(24px,min(6.4vw,3.6dvh),34px)] h-[clamp(24px,min(6.4vw,3.6dvh),34px)] lg:w-7 lg:h-7 stroke-[2.5]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
+    {label: <Delete className="w-14 h-14 sm:w-16 sm:h-16 lg:w-14 lg:h-14 stroke-[2.5]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
     {label: '1', value: '1', variant: 'ivory', ariaLabel: 'เลข 1'},
     {label: '2', value: '2', variant: 'ivory', ariaLabel: 'เลข 2'},
     {label: '3', value: '3', variant: 'ivory', ariaLabel: 'เลข 3'},
     {
       label: (
-        <ArrowUpDown className="w-[clamp(24px,min(6.4vw,3.6dvh),34px)] h-[clamp(24px,min(6.4vw,3.6dvh),34px)] lg:w-7 lg:h-7 stroke-[2.5]" />
+        <ArrowUpDown className="w-14 h-14 sm:w-16 sm:h-16 lg:w-14 lg:h-14 stroke-[2.5]" />
       ),
       value: '.',
       variant: 'yellow',
@@ -315,13 +315,13 @@ export default function App() {
     {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
     {
       label: (
-        <span className="text-[50px] font-black leading-none tracking-[-0.05em] truncate max-w-full">
-          บันทึกรายการ
+        <span className="text-[100px] font-black leading-none tracking-[-0.05em] truncate max-w-full">
+          บันทึก
         </span>
       ),
       value: 'save',
       variant: 'green',
-      ariaLabel: 'บันทึกรายการ',
+      ariaLabel: 'บันทึก',
     },
   ];
 
@@ -532,8 +532,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* MIDDLE SECTION (42% mobile height): Expanded Ergonomic 3D Numeric Keypad */}
-            <div className="h-[42%] lg:h-auto lg:flex-initial min-h-0 keypad-deck-3d px-3 pt-2 pb-2.5 sm:px-5 sm:pt-3 sm:pb-3.5 lg:py-4 flex flex-col gap-1.5 lg:gap-2 overflow-hidden">
+            {/* MIDDLE SECTION (remaining ~42% mobile height): Expanded Ergonomic 3D Numeric Keypad */}
+            <div className="flex-1 lg:flex-initial min-h-0 keypad-deck-3d px-3 pt-2 pb-2.5 sm:px-5 sm:pt-3 sm:pb-3.5 lg:py-4 flex flex-col gap-1.5 lg:gap-2 overflow-hidden">
               <div className="flex items-center justify-between text-white px-0.5 shrink-0">
                 <span className="text-[11px] sm:text-[12px] lg:text-[13px] font-black tracking-wider uppercase leading-none">
                   ▣ NUMERIC KEYPAD
@@ -574,7 +574,7 @@ export default function App() {
                               : 'keycap-ivory'
                     } ${
                       btn.colSpan3 ? 'col-span-3' : ''
-                    } h-full min-h-0 lg:h-[71px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(24px,min(7.4vw,4.3dvh),40px)] lg:text-[38px] font-black leading-none flex items-center justify-center px-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                    } h-full min-h-0 lg:h-[108px] rounded-[12px] sm:rounded-[15px] font-display text-[100px] font-black leading-none flex items-center justify-center px-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                   >
                     {btn.label}
                   </button>
@@ -582,19 +582,19 @@ export default function App() {
               </div>
             </div>
 
-            {/* BOTTOM SECTION (18% mobile height): Full-Width Grand Total Card */}
-            <div className="h-[18%] lg:h-auto shrink-0 bg-[#FCE2CC] px-3 pt-1.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:py-4 sm:px-5 grid grid-cols-1 gap-2.5 sm:gap-3 border-t border-[#F4C9A4] overflow-hidden">
+            {/* BOTTOM SECTION (18% mobile height): Full-Width Grand Total Card fitting cleanly inside viewport */}
+            <div className="h-[18%] lg:h-auto min-h-0 shrink-0 bg-[#FCE2CC] px-3 pt-1.5 pb-[max(14px,calc(env(safe-area-inset-bottom)+8px))] lg:py-4 sm:px-5 flex items-stretch border-t border-[#F4C9A4] overflow-hidden">
               <button
                 type="button"
                 onClick={() => {
                   if (window.innerWidth < 1024) setMobileSheetOpen(true);
                 }}
-                className="h-full min-h-0 lg:h-[124px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-2.5 sm:px-5 py-1 flex flex-col items-center justify-center gap-0.5 text-center overflow-hidden cursor-pointer lg:cursor-default"
+                className="w-full h-full min-h-0 lg:h-[104px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
               >
-                <span className="text-[50px] font-black text-[#966C52] leading-[1.02] tracking-[-0.04em] max-w-full truncate">
+                <span className="text-[50px] font-black text-[#966C52] leading-[1.05] tracking-[-0.04em] shrink-0 whitespace-nowrap">
                   ยอดรวมทั้งหมด
                 </span>
-                <span className="font-num text-[50px] font-black leading-none text-[#D65111] truncate max-w-full">
+                <span className="font-num text-[50px] font-black leading-none tracking-[-0.03em] text-[#D65111] truncate text-right min-w-0 flex-1">
                   {formatMoney(grandTotal)}
                 </span>
               </button>

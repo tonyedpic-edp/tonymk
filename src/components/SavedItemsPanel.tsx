@@ -119,7 +119,7 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
           <div className="h-full min-h-[160px] flex flex-col items-center justify-center text-center px-4 py-8 rounded-2xl border-2 border-dashed border-[#EBC6A6] bg-[#FFF4E8]">
             <p className="text-base font-bold text-[#6E3E22]">ยังไม่มีรายการที่บันทึกไว้</p>
             <p className="text-sm text-[#9A7157] mt-1">
-              กรอกราคาต่อหน่วยและจำนวน แล้วกด “บันทึกรายการ”
+              กรอกราคาต่อหน่วยและจำนวน แล้วกด “บันทึก”
             </p>
           </div>
         ) : (

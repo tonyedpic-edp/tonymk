@@ -582,19 +582,19 @@ export default function App() {
               </div>
             </div>
 
-            {/* BOTTOM SECTION (18% mobile height): Full-Width Grand Total Card fitting cleanly inside viewport */}
-            <div className="h-[18%] lg:h-auto min-h-0 shrink-0 bg-[#FCE2CC] px-3 pt-1.5 pb-[max(14px,calc(env(safe-area-inset-bottom)+8px))] lg:py-4 sm:px-5 flex items-stretch border-t border-[#F4C9A4] overflow-hidden">
+            {/* BOTTOM SECTION: Full-Width Grand Total Card fitting cleanly above mobile bottom edge */}
+            <div className="shrink-0 bg-[#FCE2CC] px-3 pt-2 pb-[max(20px,calc(env(safe-area-inset-bottom)+14px))] lg:py-4 sm:px-5 flex items-stretch border-t border-[#F4C9A4]">
               <button
                 type="button"
                 onClick={() => {
                   if (window.innerWidth < 1024) setMobileSheetOpen(true);
                 }}
-                className="w-full h-full min-h-0 lg:h-[132px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
+                className="w-full h-[clamp(96px,13.5dvh,132px)] lg:h-[132px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1.5 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
               >
-                <span className="text-[100px] font-black text-[#966C52] leading-none tracking-[-0.04em] min-w-0 truncate">
+                <span className="text-[50px] font-black text-[#966C52] leading-[1.05] tracking-[-0.04em] shrink-0 whitespace-nowrap">
                   ยอดรวมทั้งหมด
                 </span>
-                <span className="font-num text-[100px] font-black leading-none tracking-[-0.03em] text-[#D65111] truncate text-right shrink-0">
+                <span className="font-num text-[100px] font-black leading-[0.9] tracking-[-0.03em] text-[#D65111] truncate text-right min-w-0 flex-1">
                   {formatMoney(grandTotal)}
                 </span>
               </button>

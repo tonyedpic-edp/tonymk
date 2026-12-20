@@ -626,7 +626,7 @@ export default function App() {
             if (e.target === e.currentTarget) setMobileSheetOpen(false);
           }}
         >
-          <div className="w-full h-[80dvh] rounded-t-3xl bg-[#FFF8F0] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl border-t-2 border-[#F2B888] flex flex-col animate-pop-in">
+          <div className="w-full h-[90vh] supports-[height:100dvh]:h-[90dvh] rounded-t-3xl bg-[#FFF8F0] p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl border-t-2 border-[#F2B888] flex flex-col animate-pop-in">
             <SavedItemsPanel
               items={items}
               grandTotal={grandTotal}

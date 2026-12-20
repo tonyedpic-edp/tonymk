@@ -53,12 +53,13 @@
 
 /* 3D Sculpted Input Field Cards */
 .field-3d-active {
-  background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
-  border: 2.5px solid #ff681f;
+  background: linear-gradient(180deg, #1f1f1f 0%, #050505 100%);
+  color: #ffffff;
+  border: 2.5px solid #000000;
   box-shadow:
-    0 6px 0 0 #e5a97e,
-    0 12px 20px -6px rgba(244, 104, 31, 0.24),
-    inset 0 2px 2px rgba(255, 255, 255, 1);
+    0 6px 0 0 #3a3a3a,
+    0 12px 20px -6px rgba(0, 0, 0, 0.36),
+    inset 0 2px 2px rgba(255, 255, 255, 0.14);
 }
 
 .field-3d-idle {

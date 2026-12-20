@@ -1,5 +1,6 @@
 import {
   ArrowBigRight,
+  ArrowUpDown,
   Delete,
   LayoutList,
   Volume2,
@@ -133,13 +134,8 @@ export default function App() {
       }
 
       if (key === '.') {
-        if (activeField === 'qty') {
-          triggerSound('utility');
-          showToast('ช่องจำนวนรองรับเฉพาะจำนวนเต็ม');
-          return;
-        }
-        triggerSound('digit');
-        setPrice((v) => (v.includes('.') ? v : `${v}.`));
+        triggerSound('utility');
+        setActiveField((prev) => (prev === 'price' ? 'qty' : 'price'));
         return;
       }
 
@@ -308,7 +304,14 @@ export default function App() {
     {label: '1', value: '1', variant: 'ivory', ariaLabel: 'เลข 1'},
     {label: '2', value: '2', variant: 'ivory', ariaLabel: 'เลข 2'},
     {label: '3', value: '3', variant: 'ivory', ariaLabel: 'เลข 3'},
-    {label: '.', value: '.', variant: 'ivory', ariaLabel: 'จุดทศนิยม'},
+    {
+      label: (
+        <ArrowUpDown className="w-[clamp(24px,min(6.4vw,3.6dvh),34px)] h-[clamp(24px,min(6.4vw,3.6dvh),34px)] lg:w-7 lg:h-7 stroke-[2.5]" />
+      ),
+      value: '.',
+      variant: 'amber',
+      ariaLabel: 'สลับช่องใส่ข้อมูล',
+    },
     {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
     {
       label: (
@@ -474,13 +477,17 @@ export default function App() {
                         aria-hidden="true"
                       />
                     )}
-                    <span className="text-[50px] font-black text-[#8B5C41] leading-[1.05] tracking-[-0.04em] truncate">
+                    <span
+                      className={`text-[50px] font-black leading-[1.05] tracking-[-0.04em] truncate ${
+                        activeField === 'price' ? 'text-white' : 'text-[#8B5C41]'
+                      }`}
+                    >
                       ราคาต่อหน่วย
                     </span>
                   </div>
                   <div
                     className={`font-num text-[50px] font-black leading-none tracking-[-0.03em] truncate text-right shrink-0 ${
-                      activeField === 'price' ? 'text-[#E85812]' : 'text-[#3D2112]'
+                      activeField === 'price' ? 'text-white' : 'text-[#3D2112]'
                     }`}
                   >
                     {formatInputDisplay(price)}
@@ -506,13 +513,17 @@ export default function App() {
                         aria-hidden="true"
                       />
                     )}
-                    <span className="text-[50px] font-black text-[#8B5C41] leading-[1.05] tracking-[-0.04em] truncate">
+                    <span
+                      className={`text-[50px] font-black leading-[1.05] tracking-[-0.04em] truncate ${
+                        activeField === 'qty' ? 'text-white' : 'text-[#8B5C41]'
+                      }`}
+                    >
                       จำนวน
                     </span>
                   </div>
                   <div
                     className={`font-num text-[50px] font-black leading-none tracking-[-0.03em] truncate text-right shrink-0 ${
-                      activeField === 'qty' ? 'text-[#E85812]' : 'text-[#3D2112]'
+                      activeField === 'qty' ? 'text-white' : 'text-[#3D2112]'
                     }`}
                   >
                     {formatInputDisplay(qty)}

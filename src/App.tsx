@@ -315,7 +315,7 @@ export default function App() {
     {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
     {
       label: (
-        <span className="text-[100px] font-black leading-none tracking-[-0.05em] truncate max-w-full">
+        <span className="text-[70px] font-black leading-none tracking-[-0.05em] truncate max-w-full">
           บันทึก
         </span>
       ),
@@ -589,12 +589,12 @@ export default function App() {
                 onClick={() => {
                   if (window.innerWidth < 1024) setMobileSheetOpen(true);
                 }}
-                className="w-full h-full min-h-0 lg:h-[104px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
+                className="w-full h-full min-h-0 lg:h-[132px] rounded-[15px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
               >
-                <span className="text-[50px] font-black text-[#966C52] leading-[1.05] tracking-[-0.04em] shrink-0 whitespace-nowrap">
+                <span className="text-[100px] font-black text-[#966C52] leading-none tracking-[-0.04em] min-w-0 truncate">
                   ยอดรวมทั้งหมด
                 </span>
-                <span className="font-num text-[50px] font-black leading-none tracking-[-0.03em] text-[#D65111] truncate text-right min-w-0 flex-1">
+                <span className="font-num text-[100px] font-black leading-none tracking-[-0.03em] text-[#D65111] truncate text-right shrink-0">
                   {formatMoney(grandTotal)}
                 </span>
               </button>

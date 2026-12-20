@@ -1,10 +1,52 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   PERMANENT MOBILE AUTO-FIT LOCK — DO NOT REMOVE OR OVERRIDE
+   Every mobile screen (320px–980px+, tall/short, notched, Android/iOS,
+   older WebView, standalone PWA) scales fluidly via:
+     --app-w    : Live visible viewport width (set by useViewportFit)
+     --app-h    : Live visible viewport height (set by useViewportFit)
+     --mobile-u : Proportional scale unit = min(width / 100, height / 185)
+   Never replace these .mf-* classes with bare fixed px text sizes on mobile
+   or bare `dvh` inside `clamp()` (older mobile WebViews drop the declaration).
+   ========================================================================== */
+
 @layer base {
   :root {
     --font-sans: "Anuphan", "Outfit", system-ui, -apple-system, sans-serif;
     --font-display: "Outfit", "Anuphan", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* Pure-CSS fallbacks before JS hydrates */
+    --app-w: 100vw;
+    --app-h: 100vh;
+    --mobile-u: min(1vw, 0.54vh);
+  }
+
+  @supports (height: 100dvh) {
+    :root {
+      --app-h: 100dvh;
+      --mobile-u: min(1vw, 0.54dvh);
+    }
+  }
+
+  html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
   }
 
   html,
@@ -15,6 +57,158 @@
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: contain;
   }
+}
+
+/* Locked Mobile Auto-Fit Layout & Typography Classes */
+.mf-app-shell {
+  width: 100%;
+  height: var(--app-h);
+  max-height: var(--app-h);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .mf-app-shell {
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
+    overflow: visible;
+  }
+}
+
+.mf-brand-title {
+  font-size: clamp(14px, calc(var(--mobile-u) * 4.5), 28px);
+}
+.mf-brand-sub {
+  font-size: clamp(8px, calc(var(--mobile-u) * 2.2), 13px);
+}
+.mf-header-btn {
+  min-width: clamp(38px, calc(var(--mobile-u) * 10), 54px);
+  min-height: clamp(38px, calc(var(--mobile-u) * 10), 54px);
+}
+.mf-header-icon {
+  width: clamp(18px, calc(var(--mobile-u) * 5), 28px);
+  height: clamp(18px, calc(var(--mobile-u) * 5), 28px);
+}
+.mf-install-btn {
+  min-height: clamp(38px, calc(var(--mobile-u) * 10), 54px);
+  font-size: clamp(12px, calc(var(--mobile-u) * 3.4), 22px);
+  padding-left: clamp(10px, calc(var(--mobile-u) * 2.6), 18px);
+  padding-right: clamp(10px, calc(var(--mobile-u) * 2.6), 18px);
+}
+.mf-install-icon {
+  width: clamp(14px, calc(var(--mobile-u) * 3.8), 24px);
+  height: clamp(14px, calc(var(--mobile-u) * 3.8), 24px);
+}
+
+/* Upper 4 stacked cards */
+.mf-row1-label {
+  font-size: clamp(15px, calc(var(--mobile-u) * 4.4), 46px);
+}
+.mf-row1-count {
+  font-size: clamp(19px, calc(var(--mobile-u) * 5.8), 50px);
+}
+.mf-row1-unit {
+  font-size: clamp(13px, calc(var(--mobile-u) * 3.8), 38px);
+}
+.mf-card-label {
+  font-size: clamp(16px, calc(var(--mobile-u) * 4.8), 50px);
+}
+.mf-card-value {
+  font-size: clamp(22px, calc(var(--mobile-u) * 7), 54px);
+}
+.mf-arrow-icon {
+  width: clamp(22px, calc(var(--mobile-u) * 6.5), 48px);
+  height: clamp(22px, calc(var(--mobile-u) * 6.5), 48px);
+}
+
+/* Middle keypad */
+.mf-keypad-meta {
+  font-size: clamp(10px, calc(var(--mobile-u) * 2.8), 18px);
+}
+.mf-key-digit {
+  font-size: clamp(26px, calc(var(--mobile-u) * 9.5), 100px);
+}
+.mf-key-icon {
+  width: clamp(22px, calc(var(--mobile-u) * 7.2), 60px);
+  height: clamp(22px, calc(var(--mobile-u) * 7.2), 60px);
+}
+.mf-key-save {
+  font-size: clamp(16px, calc(var(--mobile-u) * 5.4), 70px);
+}
+
+/* Bottom grand total bar */
+.mf-total-card {
+  height: clamp(56px, calc(var(--app-h) * 0.115), 132px);
+}
+.mf-total-label {
+  font-size: clamp(17px, calc(var(--mobile-u) * 4.9), 50px);
+}
+.mf-total-value {
+  font-size: clamp(26px, calc(var(--mobile-u) * 9.6), 100px);
+}
+
+/* Saved items modal & reset confirmation dialog & toast */
+.mf-sheet {
+  height: calc(var(--app-h) * 0.9);
+  max-height: calc(var(--app-h) * 0.9);
+}
+.mf-modal-title {
+  font-size: clamp(24px, calc(var(--mobile-u) * 6.5), 50px);
+}
+.mf-modal-subtitle {
+  font-size: clamp(15px, calc(var(--mobile-u) * 4.2), 38px);
+}
+.mf-modal-body {
+  font-size: clamp(18px, calc(var(--mobile-u) * 4.8), 42px);
+}
+.mf-modal-btn {
+  min-height: clamp(50px, calc(var(--mobile-u) * 11), 86px);
+  font-size: clamp(19px, calc(var(--mobile-u) * 5.3), 50px);
+}
+.mf-modal-icon-btn {
+  min-width: clamp(48px, calc(var(--mobile-u) * 10.5), 74px);
+  min-height: clamp(48px, calc(var(--mobile-u) * 10.5), 74px);
+}
+.mf-modal-icon {
+  width: clamp(24px, calc(var(--mobile-u) * 5.5), 42px);
+  height: clamp(24px, calc(var(--mobile-u) * 5.5), 42px);
+}
+.mf-modal-total-num {
+  font-size: clamp(28px, calc(var(--mobile-u) * 7.8), 58px);
+}
+.mf-toast {
+  font-size: clamp(13px, calc(var(--mobile-u) * 3.8), 26px);
+  max-width: calc(var(--app-w) - 24px);
+}
+
+/* Preserve desktop sizing cleanly at lg (>= 1024px) */
+@media (min-width: 1024px) {
+  .mf-row1-label { font-size: 24px; }
+  .mf-row1-count { font-size: 34px; }
+  .mf-row1-unit { font-size: 22px; }
+  .mf-card-label { font-size: 26px; }
+  .mf-card-value { font-size: 38px; }
+  .mf-arrow-icon { width: 36px; height: 36px; }
+  .mf-keypad-meta { font-size: 13px; }
+  .mf-key-digit { font-size: 46px; }
+  .mf-key-icon { width: 36px; height: 36px; }
+  .mf-key-save { font-size: 26px; }
+  .mf-total-card { height: 100px; }
+  .mf-total-label { font-size: 26px; }
+  .mf-total-value { font-size: 54px; }
+  .mf-header-btn { min-width: 44px; min-height: 44px; }
+  .mf-header-icon { width: 20px; height: 20px; }
+  .mf-install-btn { min-height: 44px; font-size: 14px; padding-left: 14px; padding-right: 14px; }
+  .mf-install-icon { width: 16px; height: 16px; }
+  .mf-modal-title { font-size: 24px; }
+  .mf-modal-subtitle { font-size: 14px; }
+  .mf-modal-body { font-size: 16px; }
+  .mf-modal-btn { min-height: 52px; font-size: 16px; }
+  .mf-modal-icon-btn { min-width: 44px; min-height: 44px; }
+  .mf-modal-icon { width: 20px; height: 20px; }
+  .mf-modal-total-num { font-size: 36px; }
+  .mf-toast { font-size: 14px; }
 }
 
 .font-display {

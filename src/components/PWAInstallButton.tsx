@@ -24,10 +24,10 @@ export const PWAInstallButton: React.FC = () => {
       <button
         type="button"
         onClick={handleClick}
-        className="keycap-3d keycap-orange min-h-[44px] inline-flex items-center gap-1 rounded-2xl px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+        className="keycap-3d keycap-orange mf-install-btn inline-flex items-center gap-1 rounded-2xl py-1.5 font-extrabold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
         aria-label="ติดตั้งแอปลงบนมือถือ"
       >
-        <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+        <Download className="mf-install-icon shrink-0" aria-hidden="true" />
         <span className="sm:hidden">ติดตั้ง</span>
         <span className="hidden sm:inline">ติดตั้งแอป</span>
       </button>
@@ -42,19 +42,19 @@ export const PWAInstallButton: React.FC = () => {
             if (e.target === e.currentTarget) setShowGuide(false);
           }}
         >
-          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border border-slate-200/80 animate-pop-in">
+          <div className="w-full sm:max-w-xl max-h-[calc(var(--app-h)*0.9)] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border border-slate-200/80 animate-pop-in">
             <div className="w-10 h-1.5 bg-slate-300 rounded-full mx-auto mb-4 sm:hidden" />
 
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#FF5A1F] text-white flex items-center justify-center shadow-md shadow-[#FF5A1F]/30 shrink-0">
-                  <Smartphone className="w-5 h-5" aria-hidden="true" />
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="mf-modal-icon-btn rounded-2xl bg-[#FF5A1F] text-white flex items-center justify-center shadow-md shadow-[#FF5A1F]/30 shrink-0">
+                  <Smartphone className="mf-modal-icon" aria-hidden="true" />
                 </div>
-                <div>
-                  <h2 id="pwa-guide-title" className="text-lg font-bold text-slate-900">
+                <div className="min-w-0">
+                  <h2 id="pwa-guide-title" className="mf-modal-title leading-[1.15] font-black text-slate-900">
                     ติดตั้ง Retro Total ลงมือถือ
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="mf-modal-subtitle text-slate-500 mt-0.5 leading-[1.2]">
                     ใช้งานเต็มหน้าจอได้ทันทีแม้ไม่มีอินเทอร์เน็ต
                   </p>
                 </div>
@@ -62,20 +62,20 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                className="mf-modal-icon-btn flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer shrink-0"
                 aria-label="ปิดหน้าต่างแนะนำการติดตั้ง"
               >
-                <X className="w-5 h-5" />
+                <X className="mf-modal-icon" />
               </button>
             </div>
 
-            <div className="mt-5 space-y-3 text-sm text-slate-700">
+            <div className="mt-5 space-y-3 mf-modal-body leading-[1.3] text-slate-700">
               {isIOS ? (
                 <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2.5">
-                  <p className="font-semibold text-slate-900">สำหรับ iPhone / iPad (Safari)</p>
+                  <p className="font-bold text-slate-900">สำหรับ iPhone / iPad (Safari)</p>
                   <ol className="space-y-2 text-slate-600 list-decimal list-inside">
                     <li>
-                      แตะปุ่ม <strong className="text-slate-900 inline-flex items-center gap-1"><Share className="w-3.5 h-3.5 inline" /> แชร์ (Share)</strong> ที่แถบด้านล่างของ Safari
+                      แตะปุ่ม <strong className="text-slate-900 inline-flex items-center gap-1"><Share className="w-[0.9em] h-[0.9em] inline" /> แชร์ (Share)</strong> ที่แถบด้านล่างของ Safari
                     </li>
                     <li>
                       เลื่อนลงแล้วเลือก <strong className="text-slate-900">เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</strong>
@@ -86,16 +86,16 @@ export const PWAInstallButton: React.FC = () => {
               ) : (
                 <>
                   <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2">
-                    <p className="font-semibold text-slate-900">สำหรับ Android (Chrome)</p>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="font-bold text-slate-900">สำหรับ Android (Chrome)</p>
+                    <p className="text-slate-600">
                       แตะเมนูจุดสามจุด (<strong className="text-slate-900">⋮</strong>) มุมขวาบนของเบราว์เซอร์ แล้วเลือก{' '}
                       <strong className="text-slate-900">ติดตั้งแอป</strong> หรือ{' '}
                       <strong className="text-slate-900">เพิ่มลงในหน้าจอหลัก</strong>
                     </p>
                   </div>
                   <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2">
-                    <p className="font-semibold text-slate-900">สำหรับ iPhone / iPad (Safari)</p>
-                    <p className="text-slate-600 leading-relaxed">
+                    <p className="font-bold text-slate-900">สำหรับ iPhone / iPad (Safari)</p>
+                    <p className="text-slate-600">
                       เปิดด้วย Safari แตะปุ่ม <strong className="text-slate-900">แชร์</strong> แล้วเลือก{' '}
                       <strong className="text-slate-900">เพิ่มไปยังหน้าจอโฮม</strong>
                     </p>
@@ -107,7 +107,7 @@ export const PWAInstallButton: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="mt-5 w-full min-h-[48px] rounded-2xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition-colors cursor-pointer"
+              className="mt-5 w-full mf-modal-btn rounded-2xl bg-slate-900 text-white font-black hover:bg-slate-800 transition-colors cursor-pointer"
             >
               เข้าใจแล้ว
             </button>

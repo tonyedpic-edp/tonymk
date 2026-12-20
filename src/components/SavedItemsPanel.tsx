@@ -60,10 +60,10 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
         <div className="pb-3 sm:pb-4 border-b border-[#F2D8C2] shrink-0 space-y-2.5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="font-display text-[clamp(24px,6.6vw,50px)] font-black tracking-[-0.02em] leading-[1.1] text-[#3d2112]">
+              <h2 className="font-display mf-modal-title font-black tracking-[-0.02em] leading-[1.1] text-[#3d2112]">
                 รายการที่บันทึกแล้ว
               </h2>
-              <p className="text-[clamp(16px,4.4vw,38px)] text-[#8F654B] mt-1 font-num font-bold leading-[1.2]">
+              <p className="mf-modal-subtitle text-[#8F654B] mt-1 font-num font-bold leading-[1.2]">
                 {items.length} รายการ · บันทึกในเครื่องอัตโนมัติ
               </p>
             </div>
@@ -71,10 +71,10 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="keycap-3d keycap-soft min-h-[clamp(50px,9vw,72px)] min-w-[clamp(50px,9vw,72px)] flex items-center justify-center rounded-2xl cursor-pointer shrink-0"
+                className="keycap-3d keycap-soft mf-modal-icon-btn flex items-center justify-center rounded-2xl cursor-pointer shrink-0"
                 aria-label="ปิดรายการที่บันทึก"
               >
-                <X className="w-[clamp(26px,5.6vw,42px)] h-[clamp(26px,5.6vw,42px)]" strokeWidth={2.5} />
+                <X className="mf-modal-icon" strokeWidth={2.5} />
               </button>
             )}
           </div>
@@ -82,12 +82,12 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
             <button
               type="button"
               onClick={handleCopySummary}
-              className="keycap-3d keycap-soft w-full min-h-[clamp(48px,8.5vw,74px)] px-4 rounded-2xl text-[clamp(18px,4.8vw,40px)] font-black leading-[1.1] inline-flex items-center justify-center gap-2.5 cursor-pointer"
+              className="keycap-3d keycap-soft w-full mf-modal-btn px-4 rounded-2xl font-black leading-[1.1] inline-flex items-center justify-center gap-2.5 cursor-pointer"
             >
               {copied ? (
                 <>
                   <Check
-                    className="w-[clamp(22px,5vw,38px)] h-[clamp(22px,5vw,38px)] text-emerald-600 shrink-0"
+                    className="mf-modal-icon text-emerald-600 shrink-0"
                     strokeWidth={2.5}
                     aria-hidden="true"
                   />
@@ -96,7 +96,7 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
               ) : (
                 <>
                   <Copy
-                    className="w-[clamp(22px,5vw,38px)] h-[clamp(22px,5vw,38px)] shrink-0"
+                    className="mf-modal-icon shrink-0"
                     strokeWidth={2.2}
                     aria-hidden="true"
                   />
@@ -154,15 +154,15 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
       {isModal ? (
         <div className="mt-3 sm:mt-4 card-3d-orange rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-white shrink-0">
           <div className="min-w-0">
-            <span className="text-[clamp(22px,6.2vw,50px)] font-black leading-[1.1] tracking-[-0.02em] text-white block">
+            <span className="mf-modal-title font-black leading-[1.1] tracking-[-0.02em] text-white block">
               ยอดรวมทั้งหมด
             </span>
-            <span className="text-[clamp(16px,4.5vw,38px)] font-bold leading-[1.2] text-white/90 font-num block mt-0.5">
+            <span className="mf-modal-subtitle font-bold leading-[1.2] text-white/90 font-num block mt-0.5">
               รวม {items.reduce((sum, item) => sum + item.qty, 0).toLocaleString('en-US')} ชิ้น
             </span>
           </div>
           <div className="text-right min-w-0 ml-auto">
-            <div className="font-num text-[clamp(28px,7.5vw,56px)] font-black leading-[1.05] tracking-[-0.03em] text-white break-all">
+            <div className="font-num mf-modal-total-num font-black leading-[1.05] tracking-[-0.03em] text-white break-all">
               {formatMoney(grandTotal)}
             </div>
           </div>
@@ -190,7 +190,7 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
             <p
               className={
                 isModal
-                  ? 'text-[clamp(22px,6vw,50px)] font-black text-[#6E3E22] leading-[1.2]'
+                  ? 'mf-modal-title font-black text-[#6E3E22] leading-[1.2]'
                   : 'text-base font-bold text-[#6E3E22]'
               }
             >
@@ -199,7 +199,7 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
             <p
               className={
                 isModal
-                  ? 'text-[clamp(17px,4.8vw,40px)] font-bold text-[#9A7157] mt-2 leading-[1.25]'
+                  ? 'mf-modal-body font-bold text-[#9A7157] mt-2 leading-[1.25]'
                   : 'text-sm text-[#9A7157] mt-1'
               }
             >
@@ -214,23 +214,23 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
                 className="animate-pop-in rounded-2xl bg-white border-2 border-[#F0D1B5] px-4 py-3 sm:px-5 sm:py-4 shadow-xs space-y-1.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-[clamp(22px,6vw,50px)] font-black text-[#3d2112] leading-[1.1] min-w-0">
+                  <div className="mf-modal-title font-black text-[#3d2112] leading-[1.1] min-w-0">
                     รายการที่ {idx + 1}
                   </div>
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
-                    className="min-h-[clamp(48px,8.5vw,70px)] min-w-[clamp(48px,8.5vw,70px)] flex items-center justify-center rounded-xl text-[#A87D62] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                    className="mf-modal-icon-btn flex items-center justify-center rounded-xl text-[#A87D62] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
                     aria-label={`ลบรายการที่ ${idx + 1}`}
                   >
-                    <Trash2 className="w-[clamp(24px,5.4vw,40px)] h-[clamp(24px,5.4vw,40px)]" strokeWidth={2.2} />
+                    <Trash2 className="mf-modal-icon" strokeWidth={2.2} />
                   </button>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <div className="text-[clamp(18px,5.2vw,42px)] font-bold text-[#8E654C] font-num leading-[1.15]">
+                  <div className="mf-modal-body font-bold text-[#8E654C] font-num leading-[1.15]">
                     {formatMoney(item.price)} × {item.qty.toLocaleString('en-US')}
                   </div>
-                  <span className="font-num text-[clamp(24px,6.6vw,50px)] font-black text-[#D65111] leading-[1.1] ml-auto">
+                  <span className="font-num mf-modal-title font-black text-[#D65111] leading-[1.1] ml-auto">
                     {formatMoney(item.price * item.qty)}
                   </span>
                 </div>
@@ -272,12 +272,12 @@ export const SavedItemsPanel: React.FC<SavedItemsPanelProps> = ({
             onClick={onRequestReset}
             className={
               isModal
-                ? 'keycap-3d keycap-soft w-full min-h-[clamp(56px,9.5vw,88px)] px-4 py-2.5 rounded-2xl text-[clamp(20px,5.6vw,50px)] font-black leading-[1.15] inline-flex items-center justify-center gap-2.5 cursor-pointer'
+                ? 'keycap-3d keycap-soft w-full mf-modal-btn px-4 py-2.5 rounded-2xl font-black leading-[1.15] inline-flex items-center justify-center gap-2.5 cursor-pointer'
                 : 'keycap-3d keycap-soft w-full min-h-[48px] rounded-2xl text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer'
             }
           >
             <RotateCcw
-              className={isModal ? 'w-[clamp(22px,5vw,40px)] h-[clamp(22px,5vw,40px)] shrink-0' : 'w-4 h-4'}
+              className={isModal ? 'mf-modal-icon shrink-0' : 'w-4 h-4'}
               strokeWidth={isModal ? 2.4 : 2}
               aria-hidden="true"
             />

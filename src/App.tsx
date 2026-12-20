@@ -10,6 +10,7 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PWAInstallButton} from './components/PWAInstallButton';
 import {SavedItem, SavedItemsPanel} from './components/SavedItemsPanel';
+import {useViewportFit} from './hooks/useViewportFit';
 import {playKeyClick} from './utils/sound';
 
 const STORAGE_KEY = 'retro-total-items-v1';
@@ -51,6 +52,7 @@ function loadSavedItems(): SavedItem[] {
 }
 
 export default function App() {
+  useViewportFit();
   const [activeField, setActiveField] = useState<ActiveField>('price');
   const [price, setPrice] = useState<string>('0');
   const [qty, setQty] = useState<string>('0');
@@ -300,14 +302,12 @@ export default function App() {
     {label: '4', value: '4', variant: 'ivory', ariaLabel: 'เลข 4'},
     {label: '5', value: '5', variant: 'ivory', ariaLabel: 'เลข 5'},
     {label: '6', value: '6', variant: 'ivory', ariaLabel: 'เลข 6'},
-    {label: <Delete className="w-[clamp(22px,min(7vw,4.2dvh),56px)] h-[clamp(22px,min(7vw,4.2dvh),56px)] lg:w-9 lg:h-9 stroke-[2.5]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
+    {label: <Delete className="mf-key-icon stroke-[2.5]" />, value: 'back', variant: 'amber', ariaLabel: 'ลบตัวเลข'},
     {label: '1', value: '1', variant: 'ivory', ariaLabel: 'เลข 1'},
     {label: '2', value: '2', variant: 'ivory', ariaLabel: 'เลข 2'},
     {label: '3', value: '3', variant: 'ivory', ariaLabel: 'เลข 3'},
     {
-      label: (
-        <ArrowUpDown className="w-[clamp(22px,min(7vw,4.2dvh),56px)] h-[clamp(22px,min(7vw,4.2dvh),56px)] lg:w-9 lg:h-9 stroke-[2.5]" />
-      ),
+      label: <ArrowUpDown className="mf-key-icon stroke-[2.5]" />,
       value: '.',
       variant: 'yellow',
       ariaLabel: 'สลับช่องใส่ข้อมูล',
@@ -315,7 +315,7 @@ export default function App() {
     {label: '0', value: '0', variant: 'ivory', colSpan3: true, ariaLabel: 'เลข 0'},
     {
       label: (
-        <span className="text-[clamp(16px,min(5vw,3dvh),70px)] lg:text-[26px] font-black leading-none tracking-[-0.03em] whitespace-nowrap">
+        <span className="mf-key-save font-black leading-none tracking-[-0.03em] whitespace-nowrap">
           บันทึก
         </span>
       ),
@@ -326,7 +326,7 @@ export default function App() {
   ];
 
   return (
-    <div className="spatial-canvas h-screen supports-[height:100dvh]:h-[100dvh] lg:min-h-screen lg:h-auto flex flex-col overflow-hidden lg:overflow-visible text-[#3d2112]">
+    <div className="spatial-canvas mf-app-shell flex flex-col text-[#3d2112]">
       {/* Desktop Header Bar (Hidden on mobile where brand header sits cleanly inside calculator top section) */}
       <header className="hidden lg:flex w-full max-w-6xl mx-auto px-6 pt-5 pb-2 items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-3">
@@ -376,10 +376,10 @@ export default function App() {
               {/* Mobile Brand & Actions Header */}
               <div className="flex lg:hidden items-center justify-between gap-1.5 shrink-0">
                 <div className="min-w-0">
-                  <div className="font-display text-[clamp(15px,min(4.6vw,2.6dvh),24px)] font-black tracking-wide text-[#C94F12] leading-none drop-shadow-[1px_2px_0_#ffd2ab] whitespace-nowrap">
+                  <div className="font-display mf-brand-title font-black tracking-wide text-[#C94F12] leading-none drop-shadow-[1px_2px_0_#ffd2ab] whitespace-nowrap">
                     RETRO TOTAL
                   </div>
-                  <div className="text-[clamp(8px,2.3vw,10px)] font-extrabold tracking-[0.1em] text-[#9E6748] mt-0.5 whitespace-nowrap">
+                  <div className="mf-brand-sub font-extrabold tracking-[0.1em] text-[#9E6748] mt-0.5 whitespace-nowrap">
                     PRICE · QUANTITY · TOTAL
                   </div>
                 </div>
@@ -388,10 +388,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={toggleSound}
-                    className="keycap-3d keycap-soft min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] rounded-2xl flex items-center justify-center cursor-pointer"
+                    className="keycap-3d keycap-soft mf-header-btn rounded-2xl flex items-center justify-center cursor-pointer"
                     aria-label={soundEnabled ? 'ปิดเสียงปุ่มกด' : 'เปิดเสียงปุ่มกด'}
                   >
-                    {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5 opacity-55" />}
+                    {soundEnabled ? (
+                      <Volume2 className="mf-header-icon" />
+                    ) : (
+                      <VolumeX className="mf-header-icon opacity-55" />
+                    )}
                   </button>
                   <PWAInstallButton />
                 </div>
@@ -410,14 +414,14 @@ export default function App() {
                     onClick={() => setMobileSheetOpen(true)}
                     className="lg:hidden flex-1 min-w-0 h-full min-h-0 card-3d-cream rounded-[12px] sm:rounded-[18px] px-2.5 sm:px-4 flex items-center justify-between gap-1.5 overflow-hidden active:translate-y-1 transition-transform cursor-pointer"
                   >
-                    <span className="text-[clamp(15px,min(4.4vw,2.4dvh),42px)] font-black text-[#8F3D13] leading-[1.08] tracking-[-0.02em] min-w-0 truncate">
+                    <span className="mf-row1-label font-black text-[#8F3D13] leading-[1.08] tracking-[-0.02em] min-w-0 truncate">
                       รายการที่บันทึก
                     </span>
                     <div className="inline-flex items-baseline justify-end gap-1 shrink-0">
-                      <span className="font-num text-[clamp(19px,min(5.8vw,3.3dvh),46px)] font-black text-[#D65111] leading-none">
+                      <span className="font-num mf-row1-count font-black text-[#D65111] leading-none">
                         {items.length}
                       </span>
-                      <span className="text-[clamp(13px,min(3.8vw,2.1dvh),36px)] font-black text-[#D65111] leading-[1.08] tracking-[-0.02em]">
+                      <span className="mf-row1-unit font-black text-[#D65111] leading-[1.08] tracking-[-0.02em]">
                         รายการ
                       </span>
                     </div>
@@ -442,7 +446,7 @@ export default function App() {
                     type="button"
                     onClick={handleRequestReset}
                     aria-label="เริ่มใหม่"
-                    className="keycap-3d keycap-amber shrink-0 h-full min-h-0 lg:h-[72px] px-2.5 sm:px-5 rounded-[12px] sm:rounded-[18px] font-display text-[clamp(15px,min(4.4vw,2.4dvh),42px)] lg:text-[24px] font-black leading-[1.08] tracking-[-0.02em] flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
+                    className="keycap-3d keycap-amber shrink-0 h-full min-h-0 lg:h-[72px] px-2.5 sm:px-5 rounded-[12px] sm:rounded-[18px] font-display mf-row1-label font-black leading-[1.08] tracking-[-0.02em] flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d2112]"
                   >
                     เริ่มใหม่
                   </button>
@@ -462,13 +466,13 @@ export default function App() {
                   <div className="flex items-center gap-1 sm:gap-2 min-w-0">
                     {activeField === 'price' && (
                       <ArrowBigRight
-                        className="w-[clamp(22px,min(6.4vw,3.5dvh),44px)] h-[clamp(22px,min(6.4vw,3.5dvh),44px)] lg:w-9 lg:h-9 text-[#DC2626] fill-[#FF1A1A] shrink-0 drop-shadow-[0_2px_0_rgba(120,0,0,0.22)]"
+                        className="mf-arrow-icon text-[#DC2626] fill-[#FF1A1A] shrink-0 drop-shadow-[0_2px_0_rgba(120,0,0,0.22)]"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
                     )}
                     <span
-                      className={`text-[clamp(16px,min(4.7vw,2.6dvh),50px)] lg:text-[26px] font-black leading-[1.08] tracking-[-0.02em] truncate ${
+                      className={`mf-card-label font-black leading-[1.08] tracking-[-0.02em] truncate ${
                         activeField === 'price' ? 'text-white' : 'text-[#8B5C41]'
                       }`}
                     >
@@ -476,7 +480,7 @@ export default function App() {
                     </span>
                   </div>
                   <div
-                    className={`font-num text-[clamp(22px,min(6.8vw,3.9dvh),50px)] lg:text-[38px] font-black leading-none tracking-[-0.03em] truncate text-right shrink-0 ${
+                    className={`font-num mf-card-value font-black leading-none tracking-[-0.03em] truncate text-right shrink-0 ${
                       activeField === 'price' ? 'text-white' : 'text-[#3D2112]'
                     }`}
                   >
@@ -498,13 +502,13 @@ export default function App() {
                   <div className="flex items-center gap-1 sm:gap-2 min-w-0">
                     {activeField === 'qty' && (
                       <ArrowBigRight
-                        className="w-[clamp(22px,min(6.4vw,3.5dvh),44px)] h-[clamp(22px,min(6.4vw,3.5dvh),44px)] lg:w-9 lg:h-9 text-[#DC2626] fill-[#FF1A1A] shrink-0 drop-shadow-[0_2px_0_rgba(120,0,0,0.22)]"
+                        className="mf-arrow-icon text-[#DC2626] fill-[#FF1A1A] shrink-0 drop-shadow-[0_2px_0_rgba(120,0,0,0.22)]"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
                     )}
                     <span
-                      className={`text-[clamp(16px,min(4.7vw,2.6dvh),50px)] lg:text-[26px] font-black leading-[1.08] tracking-[-0.02em] truncate ${
+                      className={`mf-card-label font-black leading-[1.08] tracking-[-0.02em] truncate ${
                         activeField === 'qty' ? 'text-white' : 'text-[#8B5C41]'
                       }`}
                     >
@@ -512,7 +516,7 @@ export default function App() {
                     </span>
                   </div>
                   <div
-                    className={`font-num text-[clamp(22px,min(6.8vw,3.9dvh),50px)] lg:text-[38px] font-black leading-none tracking-[-0.03em] truncate text-right shrink-0 ${
+                    className={`font-num mf-card-value font-black leading-none tracking-[-0.03em] truncate text-right shrink-0 ${
                       activeField === 'qty' ? 'text-white' : 'text-[#3D2112]'
                     }`}
                   >
@@ -522,23 +526,23 @@ export default function App() {
 
                 {/* 4. รวมราคา */}
                 <div className="h-full min-h-0 min-w-0 lg:h-[72px] card-3d-orange rounded-[12px] sm:rounded-[18px] px-2.5 sm:px-5 flex items-center justify-between gap-1.5 overflow-hidden text-white">
-                  <span className="text-[clamp(16px,min(4.7vw,2.6dvh),50px)] lg:text-[26px] font-black text-white/95 leading-[1.08] tracking-[-0.02em] shrink-0 whitespace-nowrap">
+                  <span className="mf-card-label font-black text-white/95 leading-[1.08] tracking-[-0.02em] shrink-0 whitespace-nowrap">
                     รวมราคา
                   </span>
-                  <div className="font-num text-[clamp(22px,min(6.8vw,3.9dvh),50px)] lg:text-[38px] font-black leading-none tracking-[-0.03em] truncate text-right min-w-0 flex-1">
+                  <div className="font-num mf-card-value font-black leading-none tracking-[-0.03em] truncate text-right min-w-0 flex-1">
                     {formatMoney(lineTotal)}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* MIDDLE SECTION (remaining ~44% mobile height): Ergonomic Auto-Fitting 3D Keypad */}
+            {/* MIDDLE SECTION (remaining mobile height): Ergonomic Auto-Fitting 3D Keypad */}
             <div className="flex-1 lg:flex-initial min-h-0 keypad-deck-3d px-2.5 sm:px-4 pt-2 pb-2.5 lg:py-4 lg:px-5 flex flex-col gap-1.5 lg:gap-2 overflow-hidden">
               <div className="flex items-center justify-between text-white px-0.5 shrink-0">
-                <span className="text-[clamp(10px,2.8vw,13px)] font-black tracking-wider uppercase leading-none">
+                <span className="mf-keypad-meta font-black tracking-wider uppercase leading-none">
                   ▣ NUMERIC KEYPAD
                 </span>
-                <span className="text-[clamp(11px,3vw,15px)] font-black leading-none truncate">
+                <span className="mf-keypad-meta font-black leading-none truncate">
                   กำลังกรอก: {activeField === 'price' ? 'ราคาต่อหน่วย' : 'จำนวน'}
                 </span>
               </div>
@@ -574,7 +578,7 @@ export default function App() {
                               : 'keycap-ivory'
                     } ${
                       btn.colSpan3 ? 'col-span-3' : ''
-                    } h-full min-h-0 min-w-0 lg:h-[72px] rounded-[12px] sm:rounded-[15px] font-display text-[clamp(26px,min(9vw,5.4dvh),100px)] lg:text-[46px] font-black leading-none flex items-center justify-center px-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+                    } h-full min-h-0 min-w-0 lg:h-[72px] rounded-[12px] sm:rounded-[15px] font-display mf-key-digit font-black leading-none flex items-center justify-center px-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
                   >
                     {btn.label}
                   </button>
@@ -589,12 +593,12 @@ export default function App() {
                 onClick={() => {
                   if (window.innerWidth < 1024) setMobileSheetOpen(true);
                 }}
-                className="w-full h-[clamp(66px,11.5dvh,132px)] lg:h-[100px] rounded-[14px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1.5 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
+                className="w-full mf-total-card rounded-[14px] sm:rounded-[18px] bg-white border-2 border-[#F0C29D] shadow-[0_5px_0_0_#dfae87] px-3 sm:px-5 py-1.5 flex flex-row items-center justify-between gap-2 overflow-hidden cursor-pointer lg:cursor-default"
               >
-                <span className="text-[clamp(17px,min(4.8vw,2.8dvh),50px)] lg:text-[26px] font-black text-[#966C52] leading-[1.08] tracking-[-0.02em] shrink-0 whitespace-nowrap">
+                <span className="mf-total-label font-black text-[#966C52] leading-[1.08] tracking-[-0.02em] shrink-0 whitespace-nowrap">
                   ยอดรวมทั้งหมด
                 </span>
-                <span className="font-num text-[clamp(28px,min(9.5vw,5.6dvh),100px)] lg:text-[54px] font-black leading-[0.95] tracking-[-0.03em] text-[#D65111] truncate text-right min-w-0 flex-1">
+                <span className="font-num mf-total-value font-black leading-[0.95] tracking-[-0.03em] text-[#D65111] truncate text-right min-w-0 flex-1">
                   {formatMoney(grandTotal)}
                 </span>
               </button>
@@ -626,7 +630,7 @@ export default function App() {
             if (e.target === e.currentTarget) setMobileSheetOpen(false);
           }}
         >
-          <div className="w-full h-[90vh] supports-[height:100dvh]:h-[90dvh] rounded-t-3xl bg-[#FFF8F0] p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl border-t-2 border-[#F2B888] flex flex-col animate-pop-in">
+          <div className="w-full mf-sheet rounded-t-3xl bg-[#FFF8F0] p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl border-t-2 border-[#F2B888] flex flex-col animate-pop-in">
             <SavedItemsPanel
               items={items}
               grandTotal={grandTotal}
@@ -650,28 +654,28 @@ export default function App() {
             if (e.target === e.currentTarget) setResetConfirmOpen(false);
           }}
         >
-          <div className="w-[92vw] max-w-xl max-h-[88dvh] overflow-y-auto rounded-[28px] bg-[#FFF9F2] p-5 sm:p-7 shadow-2xl border-2 border-[#F2B888] animate-pop-in">
+          <div className="w-[92vw] max-w-xl max-h-[calc(var(--app-h)*0.88)] overflow-y-auto rounded-[28px] bg-[#FFF9F2] p-5 sm:p-7 shadow-2xl border-2 border-[#F2B888] animate-pop-in">
             <h3
               id="reset-dialog-title"
-              className="text-[clamp(24px,6.8vw,50px)] font-black text-[#3d2112] leading-[1.15] tracking-[-0.02em] text-center"
+              className="mf-modal-title font-black text-[#3d2112] leading-[1.15] tracking-[-0.02em] text-center"
             >
               ยืนยันเริ่มรอบใหม่?
             </h3>
-            <p className="mt-3 text-[clamp(18px,5vw,40px)] font-bold text-[#7a543d] leading-[1.25] text-center">
+            <p className="mt-3 mf-modal-body font-bold text-[#7a543d] leading-[1.25] text-center">
               รายการที่บันทึกไว้ทั้งหมด ({items.length} รายการ) ในรอบนี้จะถูกลบออกจากอุปกรณ์
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <button
                 type="button"
                 onClick={() => setResetConfirmOpen(false)}
-                className="keycap-3d keycap-soft min-h-[clamp(54px,8dvh,82px)] px-4 py-2 rounded-2xl font-black text-[clamp(20px,5.6vw,44px)] leading-[1.1] cursor-pointer"
+                className="keycap-3d keycap-soft mf-modal-btn px-4 py-2 rounded-2xl font-black leading-[1.1] cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="button"
                 onClick={confirmReset}
-                className="keycap-3d keycap-orange min-h-[clamp(54px,8dvh,82px)] px-4 py-2 rounded-2xl font-black text-[clamp(20px,5.6vw,44px)] leading-[1.1] cursor-pointer"
+                className="keycap-3d keycap-orange mf-modal-btn px-4 py-2 rounded-2xl font-black leading-[1.1] cursor-pointer"
               >
                 ล้างทั้งหมด
               </button>
@@ -685,7 +689,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-2xl bg-[#3d2112] text-white px-4 py-2.5 text-sm font-bold shadow-xl border border-[#7c4526] whitespace-nowrap animate-pop-in pointer-events-none"
+          className="fixed top-[max(4rem,calc(env(safe-area-inset-top)+3rem))] left-1/2 -translate-x-1/2 z-50 rounded-2xl bg-[#3d2112] text-white px-4 py-2.5 mf-toast font-bold shadow-xl border border-[#7c4526] text-center animate-pop-in pointer-events-none"
         >
           {toastMessage}
         </div>
